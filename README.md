@@ -1,3 +1,5 @@
+<div align="center">
+
 # CiteLadder Skills
 
 [![CI](https://github.com/abhij1306/CiteLadder-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/abhij1306/CiteLadder-skills/actions/workflows/ci.yml)
@@ -9,6 +11,8 @@
 ![MCP](https://img.shields.io/badge/MCP-Keenable_%C2%B7_DataForSEO_%C2%B7_Firecrawl-555)
 
 **Free, open-source, end-to-end SEO and AEO for your AI assistant.**
+
+</div>
 
 Find out what ChatGPT, Gemini, Perplexity, Claude and Google AI tell your buyers, and whether
 it's true. Connect your Search Console, GA4 and server logs to see the clicks, AI referrals
