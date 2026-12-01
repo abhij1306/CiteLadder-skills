@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "citeladder-skills",
+  "version": "0.1.0",
+  "description": "The CiteLadder method for AI search visibility (GEO / AEO) and SEO as agent skills: AI visibility checks, site triage, content briefs and keyword plans, on your own DataForSEO and Firecrawl connections.",
+  "author": {
+    "name": "CiteLadder",
+    "url": "https://citeladder.com"
+  },
+  "homepage": "https://github.com/abhij1306/CiteLadder-skills",
+  "repository": "https://github.com/abhij1306/CiteLadder-skills",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "aeo",
+    "ai-search",
+    "ai-visibility",
+    "marketing",
+    "dataforseo",
+    "firecrawl"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md",
+      "interface": {
+        "displayName": "CiteLadder Skills",
+        "shortDescription": "AI search visibility and SEO skills",
+        "longDescription": "Free, open-source skills from CiteLadder for AI search visibility and SEO. Check how ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews answer your buyers' questions, triage your site's technical SEO and AI crawler access, write content briefs and build keyword plans. Runs on your own DataForSEO and Firecrawl connections. To track results over time, use CiteLadder Cloud.",
+        "developerName": "CiteLadder",
+        "category": "Marketing",
+        "defaultPrompt": [
+          "Set up CiteLadder for my website",
+          "How do AI assistants answer my buyers' questions?",
+          "Triage my site for SEO and AI crawlers"
+        ],
+        "websiteURL": "https://citeladder.com",
+        "privacyPolicyURL": "https://citeladder.com/privacy",
+        "termsOfServiceURL": "https://citeladder.com/terms",
+        "brandColor": "#14532d",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      }
+    }
+  }
+}

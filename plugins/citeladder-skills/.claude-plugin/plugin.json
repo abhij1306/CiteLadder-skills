@@ -1,0 +1,22 @@
+{
+  "name": "citeladder-skills",
+  "displayName": "CiteLadder Skills",
+  "version": "0.1.0",
+  "description": "The CiteLadder method for AI search visibility (GEO / AEO) and SEO as agent skills: AI visibility checks, site triage, content briefs and keyword plans, on your own DataForSEO and Firecrawl connections.",
+  "author": {
+    "name": "CiteLadder",
+    "url": "https://citeladder.com"
+  },
+  "homepage": "https://github.com/abhij1306/CiteLadder-skills",
+  "repository": "https://github.com/abhij1306/CiteLadder-skills",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "aeo",
+    "ai-search",
+    "marketing"
+  ],
+  "privacyPolicyUrl": "https://citeladder.com/privacy",
+  "mcpServers": "./mcp.json"
+}

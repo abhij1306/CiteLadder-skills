@@ -1,0 +1,20 @@
+{
+  "name": "citeladder-skills",
+  "interface": {
+    "displayName": "CiteLadder Skills"
+  },
+  "plugins": [
+    {
+      "name": "citeladder-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/citeladder-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Marketing"
+    }
+  ]
+}
