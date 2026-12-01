@@ -1,46 +1,81 @@
 ---
 name: setup
-description: Set up a CiteLadder project for a website - check the DataForSEO and Firecrawl connections, then record the brand, competitors, markets and buyer prompts the other CiteLadder skills use. Use first, or when the user says set up CiteLadder, start a project or change competitors or prompts.
+description: Start a CiteLadder project for a website. Checks the DataForSEO, Firecrawl and Keenable connections and writes a short project brief (brand, competitors, market, buyer prompts, budget) that every other CiteLadder skill reads. Use first, or when the user says set up CiteLadder, start a project, or change competitors, prompts or budget.
 ---
 
-## Goal
+# Setup
 
-A short project record the other skills can trust: who the brand is, who it competes
-with, where it sells, and which buyer questions matter.
+The goal is a one-page project brief that the other skills can trust. It records who the
+brand is, who it competes with, where it sells, which buyer questions matter, and how much a
+run may spend.
+
+## Where the project lives
+
+There is no database. Use one of these:
+
+- **Claude or ChatGPT Project (recommended).** Create a Project for the site. Paste the brief
+  into the project instructions or files, and run every skill inside that Project. Each run
+  ends with a *Run record* block, and those chats are the history.
+- **Claude Code or Codex.** Save the brief as `citeladder/<domain>/project.md` and each run
+  record as `citeladder/<domain>/<date>-<skill>.md` in the working folder.
 
 ## Steps
 
-1. **Check the connections.** Make one cheap call to each server: a Firecrawl scrape of the
-   home page, and a DataForSEO call such as search volume for the brand name. If a server
-   is missing or not signed in, say which one, how to connect it (see the plugin README),
-   and stop.
-2. **Read the site.** Scrape the home page, the about page and the main product or service
-   pages. Note what the company sells, to whom, and the words it uses for itself.
-3. **Ask the user** to confirm or correct: brand names and aliases, the markets
-   (country and language), and three to eight competitors. Suggest competitors from the
-   pages that rank for the main category terms (DataForSEO SERP or Labs competitor tools),
-   but let the user decide.
-4. **Draft buyer prompts:** 15 to 25 questions a buyer would ask an AI assistant before
-   choosing. Mostly unbranded (category, problem, comparison and "best X for Y" questions),
-   plus a few branded ones, each tagged with a topic. Let the user edit them.
-5. **Write `project.md`** with: domain, brand and aliases, what it sells, markets,
-   competitors (domain and names), and the prompts with their topics and whether each
-   is branded.
+1. **Check the connections** with free or near-free calls:
+   - Keenable: `search_web_pages` for the brand name.
+   - DataForSEO: `api_request` GET `/v3/ai_optimization/llm_mentions/locations_and_languages`
+     (a lookup, not a paid data pull).
+   - Firecrawl: only if the user plans to use `site-health`. Skip it otherwise; Keenable's
+     `fetch_page_content` reads pages for free.
 
-## What good looks like
+   Name any server that is missing or not signed in, link the plugin README, and carry on
+   with what works. Keenable alone covers `competitor-research`, `voice-of-customer` and
+   `page-optimize`.
+2. **Read the site** with Keenable `fetch_page_content`: the home page, about page, pricing
+   page and two or three main product pages, in one call. Note what the company sells, to
+   whom, and the words it uses for itself.
+3. **Confirm with the user:**
+   - brand name and aliases
+   - market (country and language)
+   - three to six competitors. Suggest some from Keenable searches such as
+     "<category> alternatives" or "best <category>", and let the user choose.
+4. **Draft 10 to 20 buyer prompts.** Write them as questions a buyer would ask an AI assistant
+   before choosing. Tag each one with a topic and a type:
+   - Informational (learn about the problem)
+   - Comparative (X vs Y, alternatives)
+   - Recommendation (best X for Y)
+   - Branded (asks about the brand by name)
 
-- Prompts sound like a buyer, not like the brand's marketing copy.
-- Unbranded prompts are the ones that show discovery; keep them the majority.
-- Competitors are the ones buyers actually compare against, not every site that ranks.
-- Nothing is invented: unknown facts are left blank and marked to confirm.
+   At least three quarters must be unbranded, and each topic needs one or more unbranded
+   prompts. Let the user edit the list.
+5. **Set the budget.** Ask for a spend cap per run in USD; suggest $2 for a first look. Set
+   the default depth to quick. Mention that DataForSEO lets users set daily spending limits
+   in its dashboard.
+6. **Write the brief** in the format below.
+
+## Project brief format
+
+```text
+CiteLadder project · <domain>
+Brand: <name> (aliases: ...)
+Sells: <one line: what, to whom>
+Market: <country>, <language code>
+Competitors: <Name> (<domain>); ...
+AI models: chat_gpt, gemini, perplexity, claude   (drop any the user doesn't care about)
+Budget per run: $<n> · Default depth: quick
+Prompts:
+P1 | <prompt> | <topic> | <type>
+...
+Notes: <standing decisions, e.g. "ignore the jobs subdomain">
+```
+
+## Rules
+
+- Prompts must sound like a buyer, not like the brand's marketing copy.
+- Competitors are the companies buyers compare against, not every site that ranks.
+- Leave unknown facts blank and mark them "to confirm". Don't invent them.
 
 ## Answer
 
-What was set up, what is still missing, and the next skill to run
-(`visibility-check` or `site-triage`).
-
-## Keep the project notes
-
-If you can write files, keep the notes in `citeladder/<domain>/` in the working folder:
-read `project.md` first, and save this run as `<YYYY-MM-DD>-<skill>.md`. If you can't write
-files, put the result in the conversation and say it wasn't saved.
+Give the brief, the connections that work, and a suggested first run. Usually that is
+`ai-visibility` at quick depth, or `competitor-research` if DataForSEO isn't connected.

@@ -1,0 +1,59 @@
+---
+name: change-review
+description: Compare a new CiteLadder run with earlier ones - what changed in AI visibility, competitors, cited sources, keywords or site health, whether a fix worked, and what to do next - using the run records kept in the Claude or ChatGPT Project or the citeladder notes folder. No paid calls unless the user asks to re-measure. Use for "what changed", "did it work", a monthly review, or a progress report.
+---
+
+# Change review
+
+## Find the runs
+
+- In a Claude or ChatGPT Project, search the project's chats and files for
+  `CiteLadder run · <skill> · <domain>` blocks.
+- In Claude Code or Codex, read `citeladder/<domain>/*-<skill>.md`.
+- If there's only one run, offer to re-run that skill at the **same depth, models, market
+  and prompts**. Show the estimate before spending.
+
+## Compare fairly
+
+- Compare only like for like: the same skill, market, models and prompt set. If any of these
+  changed, compare only the overlap and say what changed.
+- AI answers vary from one run to the next. Treat a move of less than about 10 points on a
+  quick sample as noise, unless it repeats across models or runs. A brand going from Absent
+  to Named first on the same prompt in several models is a real signal.
+- Link each change to a likely cause where the evidence supports it: a page published or
+  fixed, a source that started citing the brand, a competitor's move. Otherwise say the
+  cause is unknown.
+
+## Verify a fix
+
+When the user says they changed something (published a page, fixed robots.txt, got listed
+on a site):
+
+1. Find the run record from before the change, and the prompts, pages or defects the fix
+   was meant to move.
+2. Re-measure only those. For example, the 3 prompts on 2 models, or the affected pages, at
+   the same settings. That is usually a few calls.
+3. Give a verdict: **worked** (it moved in the intended direction across models or
+   pages), **no change yet** (search engines and models can take weeks to update: suggest
+   a date to check again), or **regressed**.
+
+## Answer
+
+- A table of what changed between the runs: metric, before, after, change, and a verdict of
+  real or noise.
+- Wins, losses and new competitors or sources.
+- The next action and when to review again.
+
+## Run record
+
+End with this block, so a later `change-review` can compare runs. Keep it in the Claude or
+ChatGPT Project; in Claude Code or Codex, also save it to
+`citeladder/<domain>/<YYYY-MM-DD>-change-review.md`.
+
+```text
+CiteLadder run · change-review · <domain> · <YYYY-MM-DD>
+Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Compared: <skill> <date A> vs <date B>
+Changes: <metric> <before> -> <after> (<real|noise>); ...
+Fix verified: <fix> -> <worked|no change yet|regressed>
+```

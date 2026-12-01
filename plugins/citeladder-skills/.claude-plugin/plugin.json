@@ -1,8 +1,8 @@
 {
   "name": "citeladder-skills",
   "displayName": "CiteLadder Skills",
-  "version": "0.1.0",
-  "description": "The CiteLadder method for AI search visibility (GEO / AEO) and SEO as agent skills: AI visibility checks, site triage, content briefs and keyword plans, on your own DataForSEO and Firecrawl connections.",
+  "version": "0.2.0",
+  "description": "CiteLadder's methods for AI search visibility (GEO/AEO) and SEO, packaged as agent skills. They measure AI visibility, research competitors and the voice of the customer, build keyword plans, write content briefs, check pages and site health, find backlink gaps, and review changes over time. They run on Keenable (free) plus your own DataForSEO and Firecrawl accounts, and show the cost and ask before any paid call.",
   "author": {
     "name": "CiteLadder",
     "url": "https://citeladder.com"

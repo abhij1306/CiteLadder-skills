@@ -1,6 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
+    "keenable": {
+      "type": "streamable-http",
+      "url": "https://api.keenable.ai/mcp"
+    },
     "dataforseo": {
       "type": "streamable-http",
       "url": "https://mcp.dataforseo.com/v3/mcp"
