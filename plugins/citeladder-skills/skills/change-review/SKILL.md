@@ -20,6 +20,9 @@ description: Compare a new CiteLadder run with earlier ones - what changed in AI
 - AI answers vary from one run to the next. Treat a move of less than about 10 points on a
   quick sample as noise, unless it repeats across models or runs. A brand going from Absent
   to Named first on the same prompt in several models is a real signal.
+- Search Console and GA4 change from week to week. Compare equal windows, and the same
+  period a year earlier for seasonal sites. Treat changes under about 10% on small numbers
+  as noise.
 - Link each change to a likely cause where the evidence supports it: a page published or
   fixed, a source that started citing the brand, a competitor's move. Otherwise say the
   cause is unknown.

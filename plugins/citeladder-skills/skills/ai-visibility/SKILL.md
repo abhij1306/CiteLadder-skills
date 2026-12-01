@@ -21,7 +21,7 @@ connection isn't signed in, so stop and say so.
 | Depth | Live answers | Dataset calls | Typical calls |
 |---|---|---|---|
 | quick | 5 unbranded prompts × 2 models | 0 | 10 |
-| standard | all prompts × 2 to 4 models | 3 | ~40 to 80 |
+| standard | all prompts × 2 to 4 models (+5 Google AI Overview / AI Mode if wanted) | 3 | ~40 to 90 |
 | deep | standard + a second run of the 5 most important prompts | 4 | ~60 to 100 |
 
 Models default to the brief's list. For quick depth use `chat_gpt` plus the one the user
@@ -36,6 +36,8 @@ cares most about.
 | Brand vs competitors (dataset) | POST `/v3/ai_optimization/llm_mentions/multi_target_metrics/live` | `{"targets": [{"aggregation_key": "brand.com", "target": [{"domain": "brand.com"}]}, ...], "platform": "<p>", "location_name": "...", "language_code": "..."}`. Returns counts; turn them into shares yourself. |
 | Most-cited domains | POST `/v3/ai_optimization/llm_mentions/top_mentioned_domains/live` | `{"target": [{"keyword": "<topic>"}], "platform": "<p>", "links_scope": "sources", "items_list_limit": 10}`. Send all topics in one call. |
 | Most-cited pages | POST `/v3/ai_optimization/llm_mentions/top_mentioned_pages/live` | Same body as above. Deep depth only. |
+| Google AI Overview (optional) | POST `/v3/serp/google/organic/live/advanced` | `{"keyword": "...", "location_name": "...", "language_code": "...", "depth": 10}`. Read the `ai_overview` item and its `references[]`. One call per keyword. |
+| Google AI Mode (optional) | POST `/v3/serp/google/ai_mode/live/advanced` | `{"keyword": "<prompt>", "location_name": "...", "language_code": "..."}`. AI Mode is only available in some countries. Confirm the item fields with `docs_search`. |
 | Market check | GET `/v3/ai_optimization/llm_mentions/locations_and_languages` | Free. Use `platform: "chat_gpt"` only for United States English. Every other market uses `"google"`. |
 
 In a live answer, the text is in `items[0].items[]` where `type == "message"`: join its
@@ -67,7 +69,15 @@ missing, re-send that one call with `noAiMode: true`.
    your prompts. If the dataset and live rates differ by more than 20 points, keep the live
    numbers and note the gap. Empty dataset results are normal for niche brands. In that
    case, build the source list from the cited URLs you already have.
-7. Find the losses: prompts where a competitor is Named first or on the Shortlist and the
+7. **Google AI answers** (standard depth and above, if the user wants them): run AI Overview
+   and AI Mode for the five most important unbranded prompts or their keywords. Classify
+   them with the same rules, as their own "model" rows.
+8. **Fact check (branded prompts):** list the claims each answer makes about the brand
+   (price, plans, features, integrations, locations, founding, customers). Check each claim
+   against the brand's own pages, read for free with Keenable `fetch_page_content`. Mark
+   each as correct, wrong, outdated or unverifiable, and quote the page that settles it.
+   Wrong claims become fixes: correct the source, or state the fact plainly on the site.
+9. Find the losses: prompts where a competitor is Named first or on the Shortlist and the
    brand is Absent. For each loss, note the sources that answer cited.
 
 ## Answer
@@ -116,4 +126,6 @@ Per model: <model> mention <n>% cite <n>%; ...
 Competitors (mention rate): <name> <n>%; ...
 Losses: P<id> (<model>): <competitor> named first; ...
 Top cited domains: <domain> <count>; ...
+Cited brand pages: <url> <count>; ...
+Fact check: <claim> (<model>): <wrong|outdated>, correct: <fact>; ...
 ```
