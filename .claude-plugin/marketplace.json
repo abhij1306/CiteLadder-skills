@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "citeladder-skills",
-      "source": "./plugins/citeladder-skills",
+      "source": "./",
       "description": "An end-to-end SEO and AEO plugin built on CiteLadder's methods. It measures AI visibility and answer accuracy, researches competitors and the voice of the customer, reads Search Console, GA4 and crawl logs, joins every signal per page, plans keywords and content, checks pages and site health, and produces a client-ready CiteLadder report. It runs on Keenable (free) plus your own data accounts, and shows the cost and asks before any paid call."
     }
   ]

@@ -2,8 +2,9 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const PLUGIN = 'plugins/citeladder-skills';
-const SKILLS = join(PLUGIN, 'skills');
+// The repo root is the plugin (Open Plugins scanners look there).
+const PLUGIN = '.';
+const SKILLS = 'skills';
 const MAX_BYTES = 24_000; // about 6,000 tokens
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -22,12 +23,13 @@ for (const [name, server] of Object.entries(mcp.mcpServers ?? {})) {
   if (!String(server.url).startsWith('https://')) fail(`mcp.json: ${name} must use an https URL`);
 }
 
-// The plugin ships instructions only: no executable code inside it.
+// The plugin ships instructions only: no executable code in its skills or assets.
+// (scripts/ is repo tooling.)
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
-for (const file of walk(PLUGIN)) {
+for (const file of ['skills', 'assets'].flatMap(walk)) {
   if (/\.(py|sh|js|mjs|ts|rb|go)$/.test(file)) fail(`${file}: the plugin has no scripts; describe the steps in SKILL.md instead`);
 }
 
