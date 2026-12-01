@@ -26,6 +26,41 @@ run a server, install scripts or set up a database. You also decide what gets sp
 Search Console · GA4 · query fan-out · AI readiness · content strategy · competitor research ·
 voice of customer · reporting
 
+## Quick install
+
+**Claude Code plugin** (skills and the bundled MCP servers):
+
+```text
+/plugin marketplace add abhij1306/CiteLadder-skills
+/plugin install citeladder-skills@citeladder-skills
+```
+
+**Every skill, with git:**
+
+```bash
+git clone --depth 1 https://github.com/abhij1306/CiteLadder-skills.git
+mkdir -p ~/.claude/skills && cp -r CiteLadder-skills/skills/* ~/.claude/skills/
+```
+
+**Every skill, without git:**
+
+```bash
+mkdir -p ~/.claude/skills && curl -fsSL https://github.com/abhij1306/CiteLadder-skills/archive/refs/heads/main.tar.gz \
+  | tar -xz --strip-components=2 -C ~/.claude/skills CiteLadder-skills-main/skills
+```
+
+**One skill:**
+
+```bash
+curl -fsSL --create-dirs -o ~/.claude/skills/ai-visibility/SKILL.md \
+  https://raw.githubusercontent.com/abhij1306/CiteLadder-skills/main/skills/ai-visibility/SKILL.md
+```
+
+For Codex use `~/.codex/skills`, and for other agents their skills folder. Copied skills
+don't bring the MCP servers: add them from [Connect your data](#connect-your-data). To
+update, run the same command again. `seo-aeo-report` also needs its `references/` folder,
+so install it with git or the full download. Other clients are under [Install](#install).
+
 ## Contents
 
 - [Skills](#skills)
