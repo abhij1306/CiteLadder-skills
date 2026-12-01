@@ -70,6 +70,6 @@ ChatGPT Project; in Claude Code or Codex, also save it to
 
 ```text
 CiteLadder run · action-plan · <domain> · <YYYY-MM-DD>
-Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Market: <country, language> · Spend: <calls, est. cost>
 Actions: 1) <what> (<owner>, <effort>, check: <metric> by <date>); ...
 ```

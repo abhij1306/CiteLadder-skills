@@ -1,6 +1,6 @@
 ---
 name: programmatic-pages
-description: Decide whether a repeatable family of pages (locations, integrations, use cases, product types) is worth building, and if so plan a small pilot - real combinations only, a data contract for every field, a template whose sections change with the data, demand checked without double counting, and stop rules before scaling. Free with Keenable, with optional DataForSEO demand. Use for programmatic SEO, location or integration pages, templated pages at scale, or "should we build a page for every X".
+description: Decide whether a repeatable family of pages (locations, integrations, use cases, product types) is worth building, and if so plan a small pilot - real combinations only, a data contract for every field, a template whose sections change with the data, demand checked without double counting, and stop rules before scaling. Free with Keenable; demand comes from keyword-research or Search Console. Use for programmatic SEO, location or integration pages, templated pages at scale, or "should we build a page for every X".
 ---
 
 # Programmatic pages
@@ -62,7 +62,7 @@ ChatGPT Project; in Claude Code or Codex, also save it to
 
 ```text
 CiteLadder run · programmatic-pages · <domain> · <YYYY-MM-DD>
-Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Market: <country, language> · Spend: <calls, est. cost>
 Pattern: <pattern> · Verdict: <pilot|one page|don't build>
 Rows: <real>/<proposed> · Pilot: <urls>
 Stop rule: <rule> · Check: <date>

@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{Brand}} · SEO and AEO report · {{Period}}</title>
 <style>
-  :root { --brand: {{#14532d}}; --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --bg: #f9fafb;
+  :root { --brand: #14532d; /* replace with the brand color */ --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --bg: #f9fafb;
           --good: #15803d; --bad: #b91c1c; --warn: #b45309; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
@@ -45,7 +45,7 @@
 <body>
 <main>
 <header class="cover">
-  <!-- optional --><img src="{{logo URL}}" alt="{{Owner}}">
+  <!-- optional: delete this tag if there is no logo --><img src="{{logo URL}}" alt="{{Owner}}">
   <h1>{{Brand}}: SEO and AEO report</h1>
   <div class="meta">{{domain}} · {{Period}} · {{Market}} · Prepared by {{Owner}} on {{date}}</div>
 </header>
@@ -88,7 +88,7 @@
 </section>
 
 <section id="competitors"><h2><span class="n">5</span>Competitors</h2>
-  <table><thead><tr><th>Brand</th><th class="num">AI share of voice</th><th>Positioning</th><th>Recent move</th></tr></thead><tbody><tr><td>{{name}}</td><td class="num">{{n}}%</td><td>{{text}}</td><td>{{text}}</td></tr></tbody></table>
+  <table><thead><tr><th>Brand</th><th class="num">AI mention rate</th><th>Positioning</th><th>Recent move</th></tr></thead><tbody><tr><td>{{name}}</td><td class="num">{{n}}%</td><td>{{text}}</td><td>{{text}}</td></tr></tbody></table>
 </section>
 
 <section id="search-performance"><h2><span class="n">6</span>Search performance</h2>
@@ -104,7 +104,7 @@
 </section>
 
 <section id="technical-health"><h2><span class="n">9</span>Technical health</h2>
-  <table><thead><tr><th>Severity</th><th>Defect</th><th>Template</th><th class="num">Pages</th><th>Fix</th></tr></thead><tbody><tr><td>{{Blocking|Hurting}}</td><td>{{defect}}</td><td>{{template}}</td><td class="num">{{n}}</td><td>{{fix}}</td></tr></tbody></table>
+  <table><thead><tr><th>Severity</th><th>Defect</th><th>Template</th><th class="num">Pages</th><th>Fix</th></tr></thead><tbody><tr><td>{{blocker|material}}</td><td>{{defect}}</td><td>{{template}}</td><td class="num">{{n}}</td><td>{{fix}}</td></tr></tbody></table>
 </section>
 
 <section id="pages"><h2><span class="n">10</span>Pages</h2>

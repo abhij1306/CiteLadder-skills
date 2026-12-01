@@ -51,6 +51,9 @@ on a site):
 
 ## Answer
 
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
+
 - A table of what changed between the runs: metric, before, after, change, and a verdict of
   real or noise.
 - Wins, losses and new competitors or sources.
@@ -69,7 +72,7 @@ ChatGPT Project; in Claude Code or Codex, also save it to
 
 ```text
 CiteLadder run · change-review · <domain> · <YYYY-MM-DD>
-Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Market: <country, language> · Spend: <calls, est. cost>
 Compared: <skill> <date A> vs <date B>
 Changes: <metric> <before> -> <after> (<real|noise>); ...
 Fix verified: <fix> -> <worked|no change yet|regressed>

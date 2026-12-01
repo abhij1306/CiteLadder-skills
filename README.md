@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/abhij1306/CiteLadder-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/abhij1306/CiteLadder-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-14532d)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.3.0-14532d)
+![Version](https://img.shields.io/badge/version-0.3.1-14532d)
 ![Skills](https://img.shields.io/badge/skills-24-14532d)
 ![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757)
 ![Codex and ChatGPT plugin](https://img.shields.io/badge/Codex_%26_ChatGPT-plugin-10a37f)
@@ -59,7 +59,9 @@ curl -fsSL --create-dirs -o ~/.claude/skills/ai-visibility/SKILL.md \
 For Codex use `~/.codex/skills`, and for other agents their skills folder. Copied skills
 don't bring the MCP servers: add them from [Connect your data](#connect-your-data). To
 update, run the same command again. `seo-aeo-report` also needs its `references/` folder,
-so install it with git or the full download.
+so install it with git or the full download. Some skills take call details from another
+(`ai-shelf`, `backlink-gap`, `brand-facts` and `content-brief` from `ai-visibility`), so
+copy those together.
 
 **Other clients:**
 
@@ -132,8 +134,8 @@ Can search engines and AI assistants reach, read and quote your pages?
 | Skill&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Paid calls |
 |---|---|---|
 | `site-health` | Finds the defects that block crawling and indexing: status codes, canonicals, sitemaps, rendering | optional Firecrawl or DataForSEO |
-| `ai-readiness` | Checks AI crawler access by purpose, content in the server HTML, answer-first structure, trust signals and structured data | none |
-| `page-optimize` | Checks one page for answer-first structure, citable facts, proof, schema and crawler access, and gives ranked edits | none |
+| `ai-readiness` | Checks AI crawler access by purpose, content in the server HTML, answer-first structure, trust signals and structured data | none (optional Firecrawl for markup) |
+| `page-optimize` | Checks one page for answer-first structure, citable facts, proof, schema and crawler access, and gives ranked edits | none (optional Firecrawl for markup) |
 
 ### Create pages
 
@@ -197,13 +199,13 @@ source you connect adds a section to the report.
 
 - **They say what they're not for.** Each skill names the skill to use instead, and when to
   stop and ask (a 401, a sitewide `noindex`, a budget overrun).
-- **Every finding shows its evidence:** *measured* (from a tool or export), *seen* (read on
+- **Every audit finding shows its evidence:** *measured* (from a tool or export), *seen* (read on
   the page) or *inferred*. Fixes are ranked *blocker*, *material*, *improvement* or
-  *verify*.
+  *verify*. The writing skills cite their sources instead.
 - **No invented numbers.** A failed call is "not measured", and a missing source is "not
   connected", never zero.
 - **Each run ends with a Run record,** so `change-review` and `seo-aeo-report` can build on
-  it.
+  it. Skills that measure pages also save a page table for `page-explorer`.
 
 ## You control the cost
 

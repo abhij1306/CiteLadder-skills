@@ -101,7 +101,7 @@ ChatGPT Project; in Claude Code or Codex, also save it to
 
 ```text
 CiteLadder run · prompt-builder · <domain> · <YYYY-MM-DD>
-Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Market: <country, language> · Spend: <calls, est. cost>
 Prompt set: <n> prompts (<core>/<brand>/<comparison>) · Topics: <list>
 Added: P<id>, ... · Retired: P<id>, ... · Grounded: <yes|no>
 ```

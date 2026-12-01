@@ -20,8 +20,8 @@ competitors, or offer to run `setup`.
 
 ## Keenable (free)
 
-- `search_web_pages`: one focused query per question. Use `site:` to stay on a competitor's
-  domain, and `published_after: "180d"` for recent moves. Send at most five calls at once.
+- `search_web_pages`: one focused query per question. Use the `site` parameter to stay on a
+  competitor's domain, and `published_after: "180d"` for recent moves. Send at most five calls at once.
 - `fetch_page_content`: up to 20 URLs per call. Read the home, pricing, product, customers
   and changelog or blog pages in one batch per competitor. If a page looks stale, read it
   live with `max_age_hours: 0`.
@@ -33,7 +33,7 @@ Queries that work:
 - `<competitor> alternatives`
 - `<competitor> review`
 - `<competitor> announces` (recent moves)
-- `site:<competitor> customers`
+- `customers`, with `site` set to the competitor's domain
 
 ## DataForSEO (standard and deep)
 

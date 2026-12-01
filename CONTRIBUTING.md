@@ -6,13 +6,16 @@ to make, what good looks like, and how to keep costs down. Improving a skill tak
 ## Ground rules
 
 - **No scripts in the plugin.** The assistant does the work through MCP and its own code tool.
-  CI rejects `.py`, `.sh`, `.js` and similar files under `skills/` and `assets/`.
+  CI rejects `.py`, `.sh`, `.js`, `.ps1` and similar files under `skills/` and `assets/`.
 - **The user controls spend.** A skill with paid calls has quick, standard and deep depths,
   shows an estimate with current prices before the first paid call, and reports what it
   spent.
 - **Evidence only.** Every number comes from tool output or a run record. A failed call is
   "not measured", never a guess.
-- **End with a Run record** so `change-review` and `seo-aeo-report` can use the result.
+- **End with a Run record** so `change-review` and `seo-aeo-report` can use the result
+  (`setup` is exempt: it writes the brief). A skill that measures pages also saves a page
+  table (`<date>-<skill>-pages.csv`) for `page-explorer`. The record's `Depth:` field
+  appears only in skills that have depths.
 - **Specific over generic.** Name the endpoint, the request body, the fields to read and the
   rule that decides each finding. Leave out advice the model already knows.
 - **One skill, one job,** under about 6,000 tokens. Split a skill that grows past that.
@@ -20,7 +23,11 @@ to make, what good looks like, and how to keep costs down. Improving a skill tak
   and a `## Stop if` section for the cases where it should ask rather than carry on. CI
   checks both.
 - **Label the evidence.** Findings say whether they were *measured*, *seen* or *inferred*,
-  and fixes are ranked *blocker*, *material*, *improvement* or *verify*.
+  and fixes are ranked *blocker*, *material*, *improvement* or *verify*. Skills that write
+  rather than audit (`setup`, `prompt-builder`, `content-brief`, `content-write`,
+  `comparison-page`) cite their sources instead. CI checks both rules.
+- **Say what each tool can see.** Keenable returns page text, not raw HTML or headers; a
+  check its output can't show is *not measured*, never a defect.
 
 ## Layout
 

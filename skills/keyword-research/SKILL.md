@@ -37,7 +37,7 @@ Labs bills per task plus per returned item, so `limit` is the main cost lever.
 | A competitor's keywords | `/v3/dataforseo_labs/google/keywords_for_site/live` | `{"target": "competitor.com", ...}` |
 | AI search demand | `/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live` | `{"keywords": [...], "location_name": "...", "language_code": "..."}` |
 | Google Ads volume gap-fill | `/v3/keywords_data/google_ads/search_volume/live` | `{"keywords": [...up to 1000], ...}` |
-| Check the location | GET `/v3/keywords_data/google_ads/locations` | Free lookup. Run it before any paid call. |
+| Check the location | GET `/v3/dataforseo_labs/locations_and_languages` | Free lookup for the Labs calls, which support countries only. Run it before any paid call. The Google Ads gap-fill has its own list at `/v3/keywords_data/google_ads/locations`. |
 
 Where to find fields on each item:
 
@@ -49,8 +49,9 @@ Where to find fields on each item:
   one, and needs `include_serp_info: true`.
 - AI demand: `ai_search_volume`
 
-To list only queries that show AI Overviews, add the filter
-`["serp_info.serp_item_types", "has", "ai_overview"]`.
+To list only queries that show AI Overviews, keep the items whose `serp_info.serp_item_types`
+contains `ai_overview` after the call. Don't send an untested filter operator in a paid call;
+confirm one with `docs_search` first.
 
 ## Steps
 
