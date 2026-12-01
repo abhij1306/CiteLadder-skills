@@ -119,7 +119,7 @@ source you connect adds a section to the report.
 |---|---|
 | Claude Code | `/plugin marketplace add abhij1306/CiteLadder-skills`, then `/plugin install citeladder-skills@citeladder-skills` |
 | Codex and ChatGPT desktop | `codex plugin marketplace add abhij1306/CiteLadder-skills`, then install **CiteLadder Skills** from the Plugins directory |
-| Claude.ai and other agents | Upload or copy the folders in `plugins/citeladder-skills/skills/` as skills, and add the connectors below |
+| Claude.ai and other agents | Upload or copy the folders in `skills/` as skills, and add the connectors below |
 
 ## Connect your data
 

@@ -6,7 +6,7 @@ to make, what good looks like, and how to keep costs down. Improving a skill tak
 ## Ground rules
 
 - **No scripts in the plugin.** The assistant does the work through MCP and its own code tool.
-  CI rejects `.py`, `.sh`, `.js` and similar files under `plugins/`.
+  CI rejects `.py`, `.sh`, `.js` and similar files under `skills/` and `assets/`.
 - **The user controls spend.** A skill with paid calls has quick, standard and deep depths,
   shows an estimate with current prices before the first paid call, and reports what it
   spent.
@@ -19,18 +19,21 @@ to make, what good looks like, and how to keep costs down. Improving a skill tak
 
 ## Layout
 
+The repo root is the plugin, so Open Plugins scanners and every marketplace find it.
+
 ```text
-plugins/citeladder-skills/
-  plugin.json, .claude-plugin/plugin.json   manifests (keep versions equal)
-  mcp.json                                  bundled MCP servers
-  skills/<name>/SKILL.md                    one folder per skill; name = folder
-  skills/<name>/references/                 optional templates or long reference tables
-scripts/check-skills.mjs                    CI checks (repo tooling, not part of the plugin)
+plugin.json, .claude-plugin/plugin.json     manifests (keep versions equal)
+.claude-plugin/marketplace.json             Claude Code marketplace (source ./)
+.agents/plugins/marketplace.json            Codex marketplace (path ./)
+mcp.json                                    bundled MCP servers
+skills/<name>/SKILL.md                      one folder per skill; name = folder
+skills/<name>/references/                   optional templates or long reference tables
+scripts/check-skills.mjs                    CI checks (repo tooling, no scripts in skills/)
 ```
 
 ## Add or change a skill
 
-1. Create `plugins/citeladder-skills/skills/<name>/SKILL.md`. Its frontmatter has `name` (the
+1. Create `skills/<name>/SKILL.md`. Its frontmatter has `name` (the
    folder name) and a `description` of 80 to 1,024 characters that says what the skill does
    and when to use it.
 2. Add a row for the skill to the README skills table.
