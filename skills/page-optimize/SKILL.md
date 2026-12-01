@@ -13,8 +13,10 @@ competitors, or offer to run `setup`.
 ## Calls (free)
 
 - Keenable `fetch_page_content` with the URL and `max_age_hours: 0` to read the live page.
-  To see the raw HTML, such as schema and meta tags, add `output_format: "json"` and look
-  for them. If they still aren't visible, say so rather than guessing.
+  It returns markdown with the title and description, not the raw HTML. For schema, the
+  canonical, `noindex` and Open Graph, use Firecrawl `firecrawl_scrape` with the `rawHtml`
+  format (paid credits: ask first) or the assistant's own shell or code tool. Without either,
+  mark those checks not measured rather than guessing.
 - Keenable `search_web_pages` for the target question, then `fetch_page_content` on the two
   or three pages that win it, for comparison.
 - `https://<domain>/robots.txt`, read through `fetch_page_content`.
@@ -75,7 +77,7 @@ ChatGPT Project; in Claude Code or Codex, also save it to
 
 ```text
 CiteLadder run · page-optimize · <domain> · <YYYY-MM-DD>
-Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Market: <country, language> · Spend: <calls, est. cost>
 URL: <url> · Question: <target>
 Fails: <check>; ... · Weak: ...
 Top edits: ...

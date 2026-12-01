@@ -10,7 +10,7 @@ competitors, or offer to run `setup`.
 
 This uses the user's own Search Console connection. Detect it by its tools, not by its name: any
 server that does the job works. If none is connected, accept an export file instead (CSV or
-XLSX), which Claude can read with its code tool.
+XLSX), which the assistant can read with its code tool.
 
 **Not for:** visits from AI assistants (`ai-traffic`), or answers in ChatGPT and other assistants (`ai-visibility`).
 
@@ -103,7 +103,7 @@ Label each finding **measured** (from a tool or export), **seen** (read on the p
 ## Stop if
 
 - The property doesn't match the domain (another property, or a subdomain property).
-- Clicks fell to near zero sitewide. Check `noindex`, robots.txt and manual actions with `site-health` first.
+- Clicks fell to near zero sitewide. Check `noindex` and robots.txt with `site-health`, and manual actions in Search Console, first.
 
 ## Run record
 
@@ -111,9 +111,13 @@ End with this block, so a later `change-review` can compare runs. Keep it in the
 ChatGPT Project; in Claude Code or Codex, also save it to
 `citeladder/<domain>/<YYYY-MM-DD>-search-performance.md`.
 
+Also save one row per page (columns: url, clicks, impressions, position, ai_feature_impressions) to
+`citeladder/<domain>/<YYYY-MM-DD>-search-performance-pages.csv`, or attach it to the Project as a file.
+`page-explorer` joins these tables; the record alone is too short to join.
+
 ```text
 CiteLadder run · search-performance · <domain> · <YYYY-MM-DD>
-Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Market: <country, language> · Spend: <calls, est. cost>
 Window: <start>-<end> vs <start>-<end> · Source: <GSC connector|export>
 Clicks <n> (<±%>) · Impr <n> (<±%>) · CTR <n>% · Pos <n> · Branded click share <n>%
 Striking distance: <query> pos <n> impr <n>; ...

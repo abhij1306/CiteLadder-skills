@@ -25,7 +25,10 @@ that uses it.
 ## Calls
 
 - **Keenable (free):** `fetch_page_content` for `/robots.txt`, `/sitemap.xml` and
-  up to 20 pages per call, with `max_age_hours: 0` for live reads.
+  up to 20 pages per call, with `max_age_hours: 0` for live reads. It returns markdown with
+  the title and description, not status codes, headers or raw HTML: at quick depth, mark
+  status codes, redirects, canonicals, `noindex` and schema **not measured** unless the
+  assistant's own shell or code tool can fetch the HTML and headers.
 - **Firecrawl (paid credits):** `firecrawl_map` to list URLs, which is cheap compared with a
   crawl. Then `firecrawl_scrape` the sample, with formats `["markdown"]` and the metadata
   it returns: status code, title, description, canonical, robots. Don't use `firecrawl_crawl`
@@ -53,8 +56,8 @@ that uses it.
 Label each finding **measured** (from a tool or export), **seen** (read on the page) or
 **inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
 
-- Defects grouped by severity: **blocks indexing or AI access**, **hurts ranking or
-  citation**, **minor**.
+- Defects grouped by that scale: **blocker** (blocks indexing or AI access), **material**
+  (hurts ranking or citation), **improvement** (minor).
 - For each defect: the affected template, example URLs and a count, the evidence (the header,
   tag or line), and the fix in terms an engineer can implement.
 - What was checked and what wasn't: the sample size and the tools used.
@@ -88,11 +91,15 @@ End with this block, so a later `change-review` can compare runs. Keep it in the
 ChatGPT Project; in Claude Code or Codex, also save it to
 `citeladder/<domain>/<YYYY-MM-DD>-site-health.md`.
 
+Also save one row per page (columns: url, template, defects) to
+`citeladder/<domain>/<YYYY-MM-DD>-site-health-pages.csv`, or attach it to the Project as a file.
+`page-explorer` joins these tables; the record alone is too short to join.
+
 ```text
 CiteLadder run · site-health · <domain> · <YYYY-MM-DD>
 Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
 Pages checked: <n> (<tools>)
-Blocking: <defect> (<n> pages); ...
-Hurting: ...
+Blocker: <defect> (<n> pages); ...
+Material: ...
 AI crawlers blocked: <list or none>
 ```

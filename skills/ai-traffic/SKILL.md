@@ -10,7 +10,7 @@ competitors, or offer to run `setup`.
 
 This uses the user's own Google Analytics 4 connection. Detect it by its tools, not by its name: any
 server that does the job works. If none is connected, accept an export file instead (CSV or
-XLSX), which Claude can read with its code tool.
+XLSX), which the assistant can read with its code tool.
 
 **Not for:** search clicks and impressions (`search-performance`), or bot visits (`crawl-logs`).
 
@@ -79,9 +79,13 @@ End with this block, so a later `change-review` can compare runs. Keep it in the
 ChatGPT Project; in Claude Code or Codex, also save it to
 `citeladder/<domain>/<YYYY-MM-DD>-ai-traffic.md`.
 
+Also save one row per page (columns: url, ai_sessions, ai_key_events, organic_sessions, organic_key_events) to
+`citeladder/<domain>/<YYYY-MM-DD>-ai-traffic-pages.csv`, or attach it to the Project as a file.
+`page-explorer` joins these tables; the record alone is too short to join.
+
 ```text
 CiteLadder run · ai-traffic · <domain> · <YYYY-MM-DD>
-Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Market: <country, language> · Spend: <calls, est. cost>
 Window: <start>-<end> · Source: <GA4 MCP|export> · Property: <id>
 AI sessions <n> (<±%>), <n>% of all · key events <n> · by source: <source> <n>; ...
 Organic sessions <n> (<±%>) · Top AI landing pages: <path> <n>; ...

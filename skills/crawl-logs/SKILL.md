@@ -19,7 +19,7 @@ Ask the user for one of these:
 - Hosting exports (Vercel, Netlify)
 - A CSV with timestamp, IP, user agent, path, status and bytes
 
-Seven to 30 days is enough. Read the file with Claude's code tool: the analysis tool in
+Seven to 30 days is enough. Read the file with the assistant's code tool: the analysis tool in
 Claude.ai, the Python tool in ChatGPT, or the shell in Claude Code. If the file is too large,
 ask for a filtered copy containing only lines that match the bot user agents. Logs contain IP
 addresses: analyze them and don't repeat them in the answer.
@@ -76,11 +76,11 @@ Label each finding **measured** (from a tool or export), **seen** (read on the p
 - A table of verified hits by bot (now vs before), each with its top pages and error rate.
 - Blocks and errors to fix, with evidence: the status code, the path pattern and the count.
 - Key pages AI bots haven't fetched, and why that may be: blocked, orphaned or slow.
-- Pass the per-page counts to `page-explorer`.
+- The page table for `page-explorer` (see Run record).
 
 ## Stop if
 
-- The logs hold personal data (user IPs, emails in URLs). Work with aggregates only, and quote none of it.
+- URLs carry emails, names or account IDs. Strip them before the analysis, and quote none of it.
 - Bot IP ranges can't be checked. Label every bot "claimed", not verified.
 
 ## Run record
@@ -89,9 +89,13 @@ End with this block, so a later `change-review` can compare runs. Keep it in the
 ChatGPT Project; in Claude Code or Codex, also save it to
 `citeladder/<domain>/<YYYY-MM-DD>-crawl-logs.md`.
 
+Also save one row per page (columns: url, ai_hits, last_ai_fetch, bot_errors) to
+`citeladder/<domain>/<YYYY-MM-DD>-crawl-logs-pages.csv`, or attach it to the Project as a file.
+`page-explorer` joins these tables; the record alone is too short to join.
+
 ```text
 CiteLadder run · crawl-logs · <domain> · <YYYY-MM-DD>
-Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Market: <country, language> · Spend: <calls, est. cost>
 Window: <start>-<end> · Source: <log type> · Lines: <n>
 Verified hits: <bot> <n> (<±%>); ... · Claimed-only: <n>
 Errors to crawlers: <status> <path pattern> <n>; ...

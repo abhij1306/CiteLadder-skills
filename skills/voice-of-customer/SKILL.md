@@ -12,8 +12,8 @@ competitors, or offer to run `setup`.
 
 ## Where to look
 
-Run focused `search_web_pages` queries, at most five at once. Use `site:` to aim at a
-source, and `published_after: "365d"` to keep the findings current.
+Run focused `search_web_pages` queries, at most five at once. Pass the domain written as `site:` below in the
+`site` parameter, not in the query text, and use `published_after: "365d"` to keep the findings current.
 
 | Source | Example query |
 |---|---|

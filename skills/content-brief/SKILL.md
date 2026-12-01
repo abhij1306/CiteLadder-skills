@@ -30,7 +30,7 @@ competitors, or offer to run `setup`.
   - `ai_overview`: its text and `references[]`, the cited pages
   - `featured_snippet`
 - Deep: `/v3/ai_optimization/{llm}/llm_responses/live` with the prompt and
-  `web_search: true`. Note who is named, and the cited `annotations[].url`.
+  `web_search: true`. Note who is named, and the cited `sections[].annotations[].url`.
 
 ## Steps
 

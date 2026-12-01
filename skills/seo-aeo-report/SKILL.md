@@ -38,18 +38,19 @@ reason.
 | 2 | AI visibility | `ai-visibility` | Mention, citation and named-first rates, by model, by prompt, losses |
 | 3 | Answer accuracy | `brand-facts` | Accuracy with its counts, wrong claims with the correct fact and source, tone |
 | 4 | Citation sources | `ai-visibility`, `backlink-gap` | Most-cited domains and pages, the brand's own pages, sources to earn |
-| 5 | Competitors | `competitor-research`, `ai-visibility` | AI share of voice, positioning, recent moves |
+| 5 | Competitors | `competitor-research`, `ai-visibility` | AI mention rate, positioning, recent moves |
 | 6 | Search performance | `search-performance` | Clicks, impressions, CTR, position, branded split, AI feature impressions, top movers |
 | 7 | Traffic and AI referrals | `ai-traffic` | AI sessions by assistant, organic, landing pages, conversions |
 | 8 | AI crawler activity | `crawl-logs`, `site-health` | Verified hits by bot, blocks, errors, key pages not fetched |
-| 9 | Technical health | `site-health`, `ai-readiness` | Blocking and hurting defects by template, AI crawler access, readiness checks |
+| 9 | Technical health | `site-health`, `ai-readiness` | Blocker and material defects by template, AI crawler access, readiness checks |
 | 10 | Pages | `page-explorer` | Segment counts and the top pages to act on |
 | 11 | Opportunities | `keyword-research`, `query-fan-out`, `voice-of-customer`, `content-brief` | Clusters to target, sub-questions with no page, buyer language, pages to write or refresh |
 | 12 | Next actions | `action-plan` | Five to eight actions with owner, effort and check |
 | 13 | Methodology | all | Sources and windows, models, sample sizes, what wasn't measured, spend |
 
 The six KPI tiles are AI mention rate, AI citation rate, organic clicks, AI referral
-sessions, verified AI crawler hits and blocking defects. Show each with its change since the
+sessions, verified AI crawler hits and blocker defects (from `site-health` and
+`ai-readiness`). Show each with its change since the
 last report, or "new" if there is no earlier value. Show a missing source as "not
 connected", never as 0.
 
@@ -75,6 +76,8 @@ connected", never as 0.
 
 - No new data inside the report. If a number isn't in a run record or tool output, it isn't
   in the report.
+- Keep each finding's evidence label (**measured**, **seen** or **inferred**) and each fix's
+  rank (**blocker**, **material**, **improvement** or **verify**) from its run record.
 - Keep the sample size and the "not measured" counts visible. The AI answer sample is a
   snapshot, and the report says so in Methodology.
 - White-label means the owner's name and color. Keep the source credits (DataForSEO, Google,
@@ -93,7 +96,7 @@ ChatGPT Project; in Claude Code or Codex, also save it to
 
 ```text
 CiteLadder run · seo-aeo-report · <domain> · <YYYY-MM-DD>
-Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Market: <country, language> · Spend: <calls, est. cost>
 Period: <month or window> · Purpose: <client|internal|prospect> · Sections: <list>
 KPIs: AI mention <n>% · AI citation <n>% · Clicks <n> · AI sessions <n> · Verified AI hits <n> · Blocking defects <n>
 Not included: <section: reason>; ...

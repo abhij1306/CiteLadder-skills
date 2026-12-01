@@ -6,8 +6,9 @@ description: The holistic, page-by-page view - join every source the user has co
 # Page explorer
 
 This skill gives one row per page with every signal the project has. It makes no new paid
-calls: it reads run records and connected tools, and asks before running any skill that
-costs money. Read the project brief first (see `setup`). If there isn't one, ask for the domain, market and
+calls: it reads the page tables other skills save (`citeladder/<domain>/*-pages.csv`, or files
+in the Project) and connected tools such as Search Console and GA4, and asks before running
+any skill that costs money. Read the project brief first (see `setup`). If there isn't one, ask for the domain, market and
 competitors, or offer to run `setup`.
 
 **Not for:** one page in depth (`page-optimize`), or a sitewide crawl (`site-health`).
@@ -15,12 +16,14 @@ competitors, or offer to run `setup`.
 ## Sources and columns
 
 Use whatever is available, and leave a column blank, never zero, when its source is missing.
+A source with no page table and no live connector is missing: never rebuild page rows from a
+run record's summary lines.
 
 | Column | Source |
 |---|---|
 | AI crawler hits, last AI fetch, 4xx/5xx to bots | `crawl-logs` |
 | AI referral sessions, AI key events | `ai-traffic` (GA4) |
-| AI citations (answers that cite the page) | `ai-visibility` cited URLs; DataForSEO `top_mentioned_pages` |
+| AI citations (answers that cite the page) | `ai-visibility` page table (deep runs add `top_mentioned_pages`) |
 | Search clicks, impressions, position | `search-performance` (Search Console) |
 | AI feature impressions (AI Overviews and AI Mode) | `search-performance` (generative AI report) |
 | Organic sessions, key events | `ai-traffic` organic report (GA4) |
@@ -48,7 +51,7 @@ segment) and by type (product, article, docs, category, other).
 
 1. List which sources are present, with each one's date window. Mixing windows is fine if
    you label them.
-2. Build the joined table with Claude's code tool when the data is large. Keep at least the
+2. Build the joined table with the assistant's code tool when the data is large. Keep at least the
    top 200 pages by combined signal.
 3. Assign the segments. A page can be in more than one.
 4. Summarize by folder and type, which shows template problems.
@@ -67,6 +70,8 @@ Label each finding **measured** (from a tool or export), **seen** (read on the p
 
 ## Stop if
 
+- Only run records exist, with no page tables or connectors. Name the skills to re-run so
+  they save their page table.
 - Fewer than two sources are available. Run the source skill instead; a join adds little.
 - The sources' windows are months apart. Label them, and don't compare across them.
 
@@ -78,8 +83,8 @@ ChatGPT Project; in Claude Code or Codex, also save it to
 
 ```text
 CiteLadder run · page-explorer · <domain> · <YYYY-MM-DD>
-Market: <country, language> · Depth: <quick|standard|deep> · Spend: <calls, est. cost>
+Market: <country, language> · Spend: <calls, est. cost>
 Sources: <list with windows> · Pages: <n>
-Segments: earning-but-broken <n>; crawled-not-cited <n>; cited-not-fetched <n>; weak-CTR <n>; striking <n>; AI-no-conversion <n>; invisible <n>
+Segments: earning-but-broken <n>; crawled-not-cited <n>; cited-not-fetched <n>; AI-features-few-clicks <n>; weak-CTR <n>; striking <n>; AI-no-conversion <n>; invisible <n>
 Top pages: <path>: <verdict>; ...
 ```

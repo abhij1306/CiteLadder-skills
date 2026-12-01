@@ -27,13 +27,13 @@ first. If the user doesn't have it, use quick depth, which needs no Backlinks AP
 |---|---|---|
 | quick | Domains cited in AI answers (from `ai-visibility` runs) + Keenable searches for "best <category>" lists and reviews | 0 to 1 |
 | standard | quick + Backlinks `domain_intersection` for each competitor (limit 200) + spam scores | 1 per competitor + 1 |
-| deep | standard with limit 1000 + `referring_domains` for the brand | 2 per competitor + 2 |
+| deep | standard with limit 1000 + `referring_domains` for the brand | 1 per competitor + 2 |
 
 ## Calls
 
 | Purpose | Path | Body |
 |---|---|---|
-| Domains linking to a competitor, not the brand | `/v3/backlinks/domain_intersection/live` | `{"targets": ["competitor.com"], "exclude_targets": ["brand.com"], "limit": 200}`. Call **once per competitor**: several targets in one call returns only domains that link to all of them. |
+| Domains linking to a competitor, not the brand | `/v3/backlinks/domain_intersection/live` | `{"targets": {"1": "competitor.com"}, "exclude_targets": ["brand.com"], "limit": 200}`. `targets` is an object keyed "1", "2"; `exclude_targets` is an array. Call **once per competitor**: several targets in one call returns only domains that link to all of them. If one target is rejected, use `referring_domains` per competitor and drop the brand's domains. |
 | Spam filter | `/v3/backlinks/bulk_spam_score/live` | `{"targets": [<up to 1000 domains>]}`. Read `spam_score` (0 to 100). |
 | The brand's referring domains | `/v3/backlinks/referring_domains/live` | `{"target": "brand.com", "limit": 1000}` |
 | Sources AI cites for a topic | `/v3/ai_optimization/llm_mentions/top_mentioned_domains/live` | See `ai-visibility`. |

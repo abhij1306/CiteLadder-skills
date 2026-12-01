@@ -40,7 +40,7 @@ have confirmed facts.
 
 New answers use the same live calls as `ai-visibility` (`api_request` POST
 `/v3/ai_optimization/{llm}/llm_responses/live` with `web_search: true`). If the brief has
-fewer than five brand prompts, run `prompt-builder` for brand prompts first.
+no brand or comparison prompts, run `prompt-builder` for brand prompts first.
 
 ## Steps
 
@@ -77,6 +77,8 @@ Label each finding **measured** (from a tool or export), **seen** (read on the p
 
 ## Stop if
 
+- The `ai-visibility` record has no claims (common after a quick run, which asks only
+  unbranded prompts). Say so, and offer standard depth with its estimate.
 - No fact is confirmed yet. Show the draft sheet and ask the user to confirm it first.
 - DataForSEO returns 401. Say the connection isn't signed in, and offer quick depth.
 
