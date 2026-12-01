@@ -16,6 +16,8 @@ top-level `items` (an older connector with one named tool per endpoint returns t
 tool is free: use it to confirm a path or field rather than guessing. A 401 error means the
 connection isn't signed in, so stop and say so.
 
+**Not for:** whether the answers are accurate (`brand-facts`), the searches behind them (`query-fan-out`), product recommendations (`ai-shelf`), or writing prompts (`prompt-builder`).
+
 ## Depth
 
 | Depth | Live answers | Dataset calls | Typical calls |
@@ -49,7 +51,8 @@ missing, re-send that one call with `noAiMode: true`.
 1. Check the market with the free lookup, and pick models.
 2. Plan the calls for the chosen depth, show the estimate, and wait for a yes (see Spend).
 3. Ask each prompt on each model and classify the answer straight away. Keep only the
-   classification and the cited URLs, not the full text. Quote one or two lines only where
+   classification, the cited URLs and any `fan_out_queries` (the searches the model ran, for
+   `query-fan-out`), not the full text. Quote one or two lines only where
    they explain a loss.
 4. **Classify** every answer the same way for the brand and each competitor:
    - **Mention:** the name or an alias appears as a whole word.
@@ -60,7 +63,7 @@ missing, re-send that one call with `noAiMode: true`.
    - **Prominence:** Named first (the single lead pick), Shortlist (one of several
      recommended), Passing mention (named but not recommended) or Absent.
    - A call that failed twice is *not measured* and is left out of every denominator.
-5. Score **unbranded prompts only**, over measured answers:
+5. Score **core (unbranded) prompts only**, over measured answers:
    - mention rate = mentions ÷ measured answers
    - citation rate = citations ÷ measured answers
    - **Competitors cost no extra calls:** tally them from the same answers. Never re-ask
@@ -72,27 +75,34 @@ missing, re-send that one call with `noAiMode: true`.
 7. **Google AI answers** (standard depth and above, if the user wants them): run AI Overview
    and AI Mode for the five most important unbranded prompts or their keywords. Classify
    them with the same rules, as their own "model" rows.
-8. **Fact check (branded prompts):** list the claims each answer makes about the brand
-   (price, plans, features, integrations, locations, founding, customers). Check each claim
-   against the brand's own pages, read for free with Keenable `fetch_page_content`. Mark
-   each as correct, wrong, outdated or unverifiable, and quote the page that settles it.
-   Wrong claims become fixes: correct the source, or state the fact plainly on the site.
+8. **Claims (brand and comparison prompts):** list each claim an answer makes about the
+   brand (price, plans, integrations, availability, markets, policies, specs, company) with
+   its topic and a short quote. `brand-facts` checks them against the confirmed fact sheet.
 9. Find the losses: prompts where a competitor is Named first or on the Shortlist and the
    brand is Absent. For each loss, note the sources that answer cited.
 
 ## Answer
+
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
 
 - **Headline:** mention rate, citation rate and the share of answers where the brand is
   Named first, with measured/total answers.
 - **Table** of prompt × model with prominence, plus a row per competitor.
 - **Top cited sources** for the category, marking the brand's own pages.
 - **Three to five fixes, each tied to a loss.** Examples: get listed on a source that is cited
-  often, publish a comparison page for a Comparative prompt the brand loses, or fix a fact
-  the models get wrong. Each fix names the prompt it should move.
+  often, publish a comparison page (`comparison-page`) for a comparison prompt the brand loses,
+  or fix a fact the models get wrong (`brand-facts`). Each fix names the prompt it should move.
 - **Limits:** this is one sample of non-deterministic answers. A single answer is anecdote,
   and patterns across prompts and models are evidence.
 
 Draw charts or an HTML report only when the user asks.
+
+## Stop if
+
+- DataForSEO returns 401. Say the connection isn't signed in.
+- The brief has no core (unbranded) prompts. Run `prompt-builder` first.
+- The estimate exceeds the budget. Offer a smaller depth.
 
 ## Spend
 
@@ -127,5 +137,6 @@ Competitors (mention rate): <name> <n>%; ...
 Losses: P<id> (<model>): <competitor> named first; ...
 Top cited domains: <domain> <count>; ...
 Cited brand pages: <url> <count>; ...
-Fact check: <claim> (<model>): <wrong|outdated>, correct: <fact>; ...
+Claims: <topic>: "<quote>" (<model>, P<id>); ...
+Fan-out: P<id> (<model>): <query>; <query>; ...
 ```

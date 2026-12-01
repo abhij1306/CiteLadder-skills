@@ -10,6 +10,8 @@ calls: it reads run records and connected tools, and asks before running any ski
 costs money. Read the project brief first (see `setup`). If there isn't one, ask for the domain, market and
 competitors, or offer to run `setup`.
 
+**Not for:** one page in depth (`page-optimize`), or a sitewide crawl (`site-health`).
+
 ## Sources and columns
 
 Use whatever is available, and leave a column blank, never zero, when its source is missing.
@@ -20,8 +22,9 @@ Use whatever is available, and leave a column blank, never zero, when its source
 | AI referral sessions, AI key events | `ai-traffic` (GA4) |
 | AI citations (answers that cite the page) | `ai-visibility` cited URLs; DataForSEO `top_mentioned_pages` |
 | Search clicks, impressions, position | `search-performance` (Search Console) |
+| AI feature impressions (AI Overviews and AI Mode) | `search-performance` (generative AI report) |
 | Organic sessions, key events | `ai-traffic` organic report (GA4) |
-| Findings (defects) | `site-health`, `page-optimize` |
+| Findings (defects) | `site-health`, `ai-readiness`, `page-optimize` |
 | Referring domains (optional) | `backlink-gap` |
 
 **Join key:** use the canonical URL. Lowercase the host, drop `www.`, the fragment and
@@ -35,6 +38,7 @@ segment) and by type (product, article, docs, category, other).
 | Earning but broken | Clicks, AI referrals or citations > 0, **and** findings or 4xx/5xx > 0 | Fix first: the page earns and is at risk |
 | Crawled, not cited | AI bots fetch it, but no citations and no AI referrals | Make it answer-first with citable facts (`page-optimize`) |
 | Cited, not fetched lately | Cited in answers, but no AI fetch in 30+ days | Check access and freshness, and update the page |
+| In AI features, few clicks | High AI feature impressions, low or falling clicks, steady position | Make the page the cited source (`page-optimize`), and judge it on conversions |
 | Search demand, weak CTR | High impressions and position ≤ 10, with low CTR | Rewrite the title and snippet, or answer the query in the first lines |
 | Striking distance | Position 8 to 20 with high impressions | Strengthen the page and add internal links |
 | AI visits, no conversions | AI referrals > 0 and key events = 0 | Add a clear next step that matches the question |
@@ -51,12 +55,20 @@ segment) and by type (product, article, docs, category, other).
 
 ## Answer
 
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
+
 - Which sources were used and which are missing (the skill that would add each).
 - For each segment: the page count, the top five pages with their key numbers, and the
   action.
 - The top ten pages overall, with a one-line verdict for each.
 - If the user wants to explore, offer a downloadable CSV or a self-contained HTML table. The
   table can sort and filter with a small inline script, and loads nothing from outside.
+
+## Stop if
+
+- Fewer than two sources are available. Run the source skill instead; a join adds little.
+- The sources' windows are months apart. Label them, and don't compare across them.
 
 ## Run record
 

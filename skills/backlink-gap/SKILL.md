@@ -19,6 +19,8 @@ connection isn't signed in, so stop and say so.
 The DataForSEO Backlinks API may need its own plan or minimum. Check the pricing page
 first. If the user doesn't have it, use quick depth, which needs no Backlinks API.
 
+**Not for:** competitor positioning (`competitor-research`), or measuring AI answers (`ai-visibility`).
+
 ## Depth
 
 | Depth | Sources | Paid calls |
@@ -47,14 +49,29 @@ Backlinks `rank` uses a 0 to 1000 scale. Show it as is, or label any conversion 
    competitor and merge the results. A domain that links to two or more competitors is a
    stronger target.
 3. Drop domains with a spam score of 60 or more, link farms, and sites that aren't relevant.
-4. For each target, find the page that mentions the competitors and the angle for the
-   brand: a missing listing, an outdated comparison, or a resource page.
+4. For each target, find the page that mentions the competitors, and pick one move:
+   correction, editorial inclusion, link reclamation, expert contribution, an original asset,
+   or a community answer. A live backlink, an unlinked mention, a cited source that names the
+   brand and an independent recommendation are different outcomes; say which one each move
+   aims for.
+5. Judge topic fit, audience and whether inclusion is realistic before an authority score,
+   which is only an estimate. No bought links or covert edits, and paid sponsorship is
+   labelled. Name the contact route to look for (author page, contribution guidelines); never
+   guess names or emails.
 
 ## Answer
+
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
 
 A ranked target list with: domain, the page, which competitors it names, whether AI answers
 cite it, its rank or authority, its spam score, and the outreach angle. Put the sources AI
 cites at the top: they move AI visibility as well as rankings.
+
+## Stop if
+
+- A target looks like a link scheme (paid links, a private blog network, a link farm). Leave it out and say why.
+- The estimate exceeds the budget, or the user has no Backlinks plan. Offer quick depth.
 
 ## Spend
 

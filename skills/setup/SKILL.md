@@ -9,6 +9,8 @@ The goal is a one-page project brief that the other skills can trust. It records
 brand is, who it competes with, where it sells, which buyer questions matter, and how much a
 run may spend.
 
+**Not for:** writing or refreshing prompts alone (`prompt-builder`).
+
 ## Where the project lives
 
 There is no database. Use one of these:
@@ -44,15 +46,9 @@ There is no database. Use one of these:
    - market (country and language)
    - three to six competitors. Suggest some from Keenable searches such as
      "<category> alternatives" or "best <category>", and let the user choose.
-4. **Draft 10 to 20 buyer prompts.** Write them as questions a buyer would ask an AI assistant
-   before choosing. Tag each one with a topic and a type:
-   - Informational (learn about the problem)
-   - Comparative (X vs Y, alternatives)
-   - Recommendation (best X for Y)
-   - Branded (asks about the brand by name)
-
-   At least three quarters must be unbranded, and each topic needs one or more unbranded
-   prompts. Let the user edit the list.
+4. **Build 10 to 20 buyer prompts** with `prompt-builder`: topics, needs, a mix that is at
+   least three quarters core (unbranded), and a screen that drops advice questions and
+   duplicates. The user accepts or edits each one.
 5. **Report branding (optional).** Record the name, logo URL and color to use on
    `seo-aeo-report`.
 6. **Set the budget.** Ask for a spend cap per run in USD; suggest $2 for a first look. Set
@@ -73,7 +69,7 @@ Budget per run: $<n> · Default depth: quick
 Own data: GSC <property|export|none> · GA4 <property id|export|none> · Logs <type|none> · Bing <yes|no>
 Report: <owner name> · <logo URL> · <color>
 Prompts:
-P1 | <prompt> | <topic> | <type>
+P1 | <prompt> | <topic> | <core|brand|comparison> | <stage>
 ...
 Notes: <standing decisions, e.g. "ignore the jobs subdomain">
 ```
@@ -84,8 +80,29 @@ Notes: <standing decisions, e.g. "ignore the jobs subdomain">
 - Competitors are the companies buyers compare against, not every site that ranks.
 - Leave unknown facts blank and mark them "to confirm". Don't invent them.
 
+## Where to start
+
+Pick the route that matches the user's situation. Anything urgent found while reading the
+site (a sitewide `noindex`, robots.txt blocking everything) goes first, whatever the route.
+
+| Situation | Route |
+|---|---|
+| Prospect audit, no account access | `ai-visibility` → `competitor-research` → `ai-readiness` → `action-plan` → `seo-aeo-report` |
+| "Does ChatGPT recommend us?" | `ai-visibility` → `brand-facts` → `query-fan-out` → `backlink-gap` |
+| Traffic dropped | `search-performance` → `site-health` → `ai-traffic` → `change-review` |
+| AI crawlers or agents can't read us | `ai-readiness` → `crawl-logs` → `site-health` |
+| Online store | `ai-shelf` → `ai-readiness` → `comparison-page` |
+| What to write next | `keyword-research` → `query-fan-out` → `content-brief` → `content-write` |
+| Monthly client work | the measuring skills above → `page-explorer` → `action-plan` → `seo-aeo-report` → `change-review` next month |
+
 ## Answer
 
 Give the brief, the connections that work (and the optional ones that would add the most),
-and a suggested first run. Usually that is
-`ai-visibility` at quick depth, or `competitor-research` if DataForSEO isn't connected.
+the route that fits, and its first step as a prompt the user can paste, such as "Run
+`ai-visibility` at quick depth for example.com". Without DataForSEO, start with
+`competitor-research` and `ai-readiness`, which are free.
+
+## Stop if
+
+- The domain redirects to a different business. Confirm before going on.
+- No competitor can be confirmed. Carry on, and mark them "to confirm".

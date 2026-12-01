@@ -8,6 +8,8 @@ description: Research a brand's competitors - positioning, pricing, features, pr
 Read the project brief first (see `setup`). If there isn't one, ask for the domain, market and
 competitors, or offer to run `setup`.
 
+**Not for:** share of voice in AI answers (`ai-visibility`), or links and citations to earn (`backlink-gap`).
+
 ## Depth
 
 | Depth | Sources | Paid calls |
@@ -70,12 +72,20 @@ sit under `keyword_data.keyword_info`, and `total_count` gives the full size of 
 
 ## Answer
 
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
+
 - A comparison table with one row per competitor and columns for positioning, price, proof,
   recent move and the source.
 - For each competitor: their strongest claim, their weak spot and one way the brand can win
   against them, each tied to evidence.
 - At standard depth and above: the top gap keywords with volume, grouped by topic.
 - Leave out anything you couldn't verify, and say what's missing.
+
+## Stop if
+
+- A suggested competitor is really a partner, reseller or directory. Confirm with the user.
+- The estimate for keyword overlap exceeds the budget. Offer the free research only.
 
 ## Spend
 

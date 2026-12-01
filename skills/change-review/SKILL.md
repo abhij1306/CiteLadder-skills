@@ -5,6 +5,8 @@ description: Compare a new CiteLadder run with earlier ones - what changed in AI
 
 # Change review
 
+**Not for:** a first measurement (run the skill itself), or a client report (`seo-aeo-report`).
+
 ## Find the runs
 
 - In a Claude or ChatGPT Project, search the project's chats and files for
@@ -16,7 +18,11 @@ description: Compare a new CiteLadder run with earlier ones - what changed in AI
 ## Compare fairly
 
 - Compare only like for like: the same skill, market, models and prompt set. If any of these
-  changed, compare only the overlap and say what changed.
+  changed, compare only the overlap and say what changed. A changed prompt starts a new
+  series.
+- Show the count and denominator on both sides, and the change in percentage points: 8/20 to
+  10/20 is +10 points, not +10%. Never pick the most favourable window or drop losing
+  prompts.
 - AI answers vary from one run to the next. Treat a move of less than about 10 points on a
   quick sample as noise, unless it repeats across models or runs. A brand going from Absent
   to Named first on the same prompt in several models is a real signal.
@@ -36,7 +42,10 @@ on a site):
    was meant to move.
 2. Re-measure only those. For example, the 3 prompts on 2 models, or the affected pages, at
    the same settings. That is usually a few calls.
-3. Give a verdict: **worked** (it moved in the intended direction across models or
+3. A drafted edit isn't a live change: only data from after the change went live can measure
+   it. If there is no follow-up data yet, give a plan instead: the baseline, the metric to
+   watch, and the date to check.
+4. Give a verdict: **worked** (it moved in the intended direction across models or
    pages), **no change yet** (search engines and models can take weeks to update: suggest
    a date to check again), or **regressed**.
 
@@ -46,6 +55,11 @@ on a site):
   real or noise.
 - Wins, losses and new competitors or sources.
 - The next action and when to review again.
+
+## Stop if
+
+- The runs used different prompts, models, markets or depth. Compare only the overlap, and say what changed.
+- Only one run exists. Offer a re-run at the same settings instead of comparing.
 
 ## Run record
 

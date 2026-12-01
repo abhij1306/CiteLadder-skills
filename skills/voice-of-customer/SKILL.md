@@ -8,6 +8,8 @@ description: Find what buyers actually say about a brand, its competitors and th
 This skill uses Keenable only and has no paid calls. Read the project brief first (see `setup`). If there isn't one, ask for the domain, market and
 competitors, or offer to run `setup`.
 
+**Not for:** what AI answers say about the brand (`brand-facts`), or competitor facts (`competitor-research`).
+
 ## Where to look
 
 Run focused `search_web_pages` queries, at most five at once. Use `site:` to aim at a
@@ -59,10 +61,18 @@ time it states and then retry.
 
 ## Answer
 
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
+
 - The top themes per bucket, each with its source count and two or three quotes with links.
 - **Words buyers use**, set next to the words the brand uses on its site.
 - What it means for the brand: messaging to adopt, objections to answer on the site,
   content to write and prompts to add to `ai-visibility`.
+
+## Stop if
+
+- Quotes carry personal data (names, usernames tied to complaints). Anonymize them.
+- Fewer than five threads or reviews are found. Say the signal is weak.
 
 ## Run record
 

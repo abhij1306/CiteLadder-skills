@@ -9,6 +9,8 @@ The report uses only numbers that are already in run records or tool output. It 
 claims. Read the project brief first (see `setup`). If there isn't one, ask for the domain, market and
 competitors, or offer to run `setup`.
 
+**Not for:** deciding priorities (`action-plan`), or new measurements (run the source skills first).
+
 ## Plan the report
 
 1. **Purpose.**
@@ -34,15 +36,15 @@ reason.
 |---|---|---|---|
 | 1 | Summary | all | Six KPI tiles, three wins, three risks, the top three actions |
 | 2 | AI visibility | `ai-visibility` | Mention, citation and named-first rates, by model, by prompt, losses |
-| 3 | Answer accuracy | `ai-visibility` fact check | Wrong or outdated claims AI makes about the brand, with the source |
+| 3 | Answer accuracy | `brand-facts` | Accuracy with its counts, wrong claims with the correct fact and source, tone |
 | 4 | Citation sources | `ai-visibility`, `backlink-gap` | Most-cited domains and pages, the brand's own pages, sources to earn |
 | 5 | Competitors | `competitor-research`, `ai-visibility` | AI share of voice, positioning, recent moves |
-| 6 | Search performance | `search-performance` | Clicks, impressions, CTR, position, branded split, top movers |
+| 6 | Search performance | `search-performance` | Clicks, impressions, CTR, position, branded split, AI feature impressions, top movers |
 | 7 | Traffic and AI referrals | `ai-traffic` | AI sessions by assistant, organic, landing pages, conversions |
 | 8 | AI crawler activity | `crawl-logs`, `site-health` | Verified hits by bot, blocks, errors, key pages not fetched |
-| 9 | Technical health | `site-health` | Blocking and hurting defects by template |
+| 9 | Technical health | `site-health`, `ai-readiness` | Blocking and hurting defects by template, AI crawler access, readiness checks |
 | 10 | Pages | `page-explorer` | Segment counts and the top pages to act on |
-| 11 | Opportunities | `keyword-research`, `voice-of-customer`, `content-brief` | Clusters to target, buyer language, pages to write or refresh |
+| 11 | Opportunities | `keyword-research`, `query-fan-out`, `voice-of-customer`, `content-brief` | Clusters to target, sub-questions with no page, buyer language, pages to write or refresh |
 | 12 | Next actions | `action-plan` | Five to eight actions with owner, effort and check |
 | 13 | Methodology | all | Sources and windows, models, sample sizes, what wasn't measured, spend |
 
@@ -77,6 +79,11 @@ connected", never as 0.
   snapshot, and the report says so in Methodology.
 - White-label means the owner's name and color. Keep the source credits (DataForSEO, Google,
   Keenable) in Methodology.
+
+## Stop if
+
+- A section's data is older than the report period. List it under Methodology; don't present it as current.
+- The user asks for a number that isn't in a run record. Run the skill that measures it, or leave it out.
 
 ## Run record
 

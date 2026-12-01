@@ -8,6 +8,8 @@ description: Find the technical defects that stop a site being crawled, indexed 
 Read the project brief first (see `setup`). If there isn't one, ask for the domain, market and
 competitors, or offer to run `setup`. Report only defects, not "nice to haves".
 
+**Not for:** whether AI engines can read and quote pages (`ai-readiness`), or one page's content (`page-optimize`).
+
 ## Depth
 
 | Depth | Pages | Tools | Paid calls |
@@ -22,8 +24,8 @@ that uses it.
 
 ## Calls
 
-- **Keenable (free):** `fetch_page_content` for `/robots.txt`, `/sitemap.xml`,
-  `/llms.txt` and up to 20 pages per call, with `max_age_hours: 0` for live reads.
+- **Keenable (free):** `fetch_page_content` for `/robots.txt`, `/sitemap.xml` and
+  up to 20 pages per call, with `max_age_hours: 0` for live reads.
 - **Firecrawl (paid credits):** `firecrawl_map` to list URLs, which is cheap compared with a
   crawl. Then `firecrawl_scrape` the sample, with formats `["markdown"]` and the metadata
   it returns: status code, title, description, canonical, robots. Don't use `firecrawl_crawl`
@@ -38,7 +40,7 @@ that uses it.
 
 | Area | Defect |
 |---|---|
-| AI and search access | robots.txt blocks GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended or Bingbot when the owner wants AI visibility. A firewall or bot wall returns 403 to crawlers. |
+| AI and search access | robots.txt blocks Googlebot or Bingbot, or a firewall or bot wall returns 403 to crawlers. Rules for each AI crawler by purpose are in `ai-readiness`. |
 | Discovery | No sitemap, the sitemap lists non-200 or noindex URLs, or key pages are missing from it. |
 | Indexability | Key pages have `noindex`, a canonical that points elsewhere, redirect chains, or 4xx/5xx status. |
 | Rendering | The main content is missing from the fetched text because it needs JavaScript to render. |
@@ -46,15 +48,21 @@ that uses it.
 | Structured data | Schema is missing, or doesn't match the visible content, on product, article and FAQ templates. |
 | Speed (deep) | Lighthouse performance below 50 on mobile, or LCP above 4 s, on a key template. |
 
-`llms.txt` is optional. Report whether it exists, but don't count its absence as a defect.
-
 ## Answer
+
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
 
 - Defects grouped by severity: **blocks indexing or AI access**, **hurts ranking or
   citation**, **minor**.
 - For each defect: the affected template, example URLs and a count, the evidence (the header,
   tag or line), and the fix in terms an engineer can implement.
 - What was checked and what wasn't: the sample size and the tools used.
+
+## Stop if
+
+- robots.txt blocks everything, or the home page is `noindex`. Report it first and plainly.
+- A wider crawl would exceed the budget. Offer quick depth.
 
 ## Spend
 
