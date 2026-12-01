@@ -59,7 +59,16 @@ curl -fsSL --create-dirs -o ~/.claude/skills/ai-visibility/SKILL.md \
 For Codex use `~/.codex/skills`, and for other agents their skills folder. Copied skills
 don't bring the MCP servers: add them from [Connect your data](#connect-your-data). To
 update, run the same command again. `seo-aeo-report` also needs its `references/` folder,
-so install it with git or the full download. Other clients are under [Install](#install).
+so install it with git or the full download.
+
+**Other clients:**
+
+| Client | How |
+|---|---|
+| Codex and ChatGPT desktop | `codex plugin marketplace add abhij1306/CiteLadder-skills`, then install **CiteLadder Skills** from the Plugins directory |
+| Gemini CLI | `gemini extensions install https://github.com/abhij1306/CiteLadder-skills`, then `/mcp auth dataforseo` and `/mcp auth firecrawl` to sign in |
+| Cursor | Add this repo as a plugin (Cursor reads `.cursor-plugin/plugin.json`), or copy the folders in `skills/` into `.cursor/skills` |
+| Claude.ai and other agents | Upload or copy the folders in `skills/` as skills, and add the servers from [Connect your data](#connect-your-data) |
 
 ## Contents
 
@@ -68,7 +77,6 @@ so install it with git or the full download. Other clients are under [Install](#
 - [How it fits together](#how-it-fits-together)
 - [How the skills answer](#how-the-skills-answer)
 - [You control the cost](#you-control-the-cost)
-- [Install](#install)
 - [Connect your data](#connect-your-data)
 - [History without a database](#history-without-a-database)
 - [Contributing](#contributing)
@@ -208,16 +216,6 @@ source you connect adds a section to the report.
 - It stays under the per-run budget in your project brief, reuses results it already has,
   and ends by reporting what it spent.
 - DataForSEO's dashboard can also set hard daily spending limits.
-
-## Install
-
-| Client | How |
-|---|---|
-| Claude Code | `/plugin marketplace add abhij1306/CiteLadder-skills`, then `/plugin install citeladder-skills@citeladder-skills` |
-| Codex and ChatGPT desktop | `codex plugin marketplace add abhij1306/CiteLadder-skills`, then install **CiteLadder Skills** from the Plugins directory |
-| Gemini CLI | `gemini extensions install https://github.com/abhij1306/CiteLadder-skills`, then `/mcp auth dataforseo` and `/mcp auth firecrawl` to sign in |
-| Cursor | Add this repo as a plugin (Cursor reads `.cursor-plugin/plugin.json`), or copy the folders in `skills/` into `.cursor/skills` |
-| Claude.ai and other agents | Upload or copy the folders in `skills/` as skills, and add the connectors below |
 
 ## Connect your data
 
