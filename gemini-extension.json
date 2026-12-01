@@ -1,0 +1,16 @@
+{
+  "name": "citeladder-skills",
+  "version": "0.3.0",
+  "description": "Free CiteLadder skills for end-to-end SEO and AEO: AI visibility, answer accuracy, Search Console, GA4, crawl logs, site and AI readiness, content and a client-ready report.",
+  "mcpServers": {
+    "keenable": {
+      "httpUrl": "https://api.keenable.ai/mcp"
+    },
+    "dataforseo": {
+      "httpUrl": "https://mcp.dataforseo.com/v3/mcp"
+    },
+    "firecrawl": {
+      "httpUrl": "https://mcp.firecrawl.dev/v2/mcp-oauth"
+    }
+  }
+}

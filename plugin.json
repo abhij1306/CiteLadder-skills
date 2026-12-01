@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "citeladder-skills",
-  "version": "0.2.0",
-  "description": "An end-to-end SEO and AEO plugin built on CiteLadder's methods. It measures AI visibility and answer accuracy, researches competitors and the voice of the customer, reads Search Console, GA4 and crawl logs, joins every signal per page, plans keywords and content, checks pages and site health, and produces a client-ready CiteLadder report. It runs on Keenable (free) plus your own data accounts, and shows the cost and asks before any paid call.",
+  "version": "0.3.0",
+  "description": "An end-to-end SEO and AEO plugin built on CiteLadder's methods. It builds the buyer prompts to track, measures AI visibility, answer accuracy, query fan-out and product recommendations, researches competitors and the voice of the customer, reads Search Console (including the generative AI report), GA4 and crawl logs, joins every signal per page, checks site health and AI readiness, briefs and writes pages, and produces a client-ready CiteLadder report. It runs on Keenable (free) plus your own data accounts, and shows the cost and asks before any paid call.",
   "author": {
     "name": "CiteLadder",
     "url": "https://citeladder.com"

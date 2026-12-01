@@ -16,6 +16,8 @@ top-level `items` (an older connector with one named tool per endpoint returns t
 tool is free: use it to confirm a path or field rather than guessing. A 401 error means the
 connection isn't signed in, so stop and say so.
 
+**Not for:** AI buyer prompts (`prompt-builder`), or the site's own query data (`search-performance`).
+
 ## Depth
 
 | Depth | Expansion | Enrichment | Typical calls |
@@ -58,22 +60,33 @@ To list only queries that show AI Overviews, add the filter
    companies.
 3. Enrich only the final list, in bulk. Don't fetch volume a second time if you already
    have it.
-4. Group the terms into **topic clusters** by shared meaning and intent, with one pillar
-   per cluster. Label each cluster's intent: informational, commercial, transactional or
+4. Group the terms into **topic clusters** by the buyer job they serve, not by similar
+   words: split a cluster when the decision, offer or format differs. One pillar per
+   cluster. Label each cluster's intent: informational, commercial, transactional or
    navigational.
 5. Rank the clusters by what the site can win: demand (search plus AI volume), set against
    difficulty and against how well the cluster fits what the brand sells. Mark where Google
    shows an AI Overview: being cited in it matters more than ranking 1 there.
-6. Turn the top clusters into questions, phrased the way a buyer would ask an AI assistant.
-   Offer to add them as prompts in the project brief.
+6. Check the site for an existing page per cluster, and give each an action: keep,
+   refresh, expand, create or defer. Two pages sharing a query isn't cannibalization unless
+   intent or performance shows harm.
+7. Offer to turn the top clusters into tracked prompts with `prompt-builder`.
 
 ## Answer
+
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
 
 - A cluster table with columns for cluster, pillar keyword, total volume, AI volume, median
   difficulty, intent, AI Overview share, and fit.
 - The ten keywords to target first, with the page type each needs (guide, comparison,
   product, FAQ).
 - Leave out anything the data doesn't support. Say which metrics are estimates.
+
+## Stop if
+
+- The market isn't supported by the endpoint. Say so, and offer the nearest market.
+- The estimate exceeds the budget. Offer a smaller seed list.
 
 ## Spend
 

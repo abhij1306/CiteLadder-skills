@@ -8,6 +8,8 @@ description: Review one page for search and AI answer readiness - whether it ans
 The input is a URL and, if possible, the question the page should win. Read the project brief first (see `setup`). If there isn't one, ask for the domain, market and
 competitors, or offer to run `setup`.
 
+**Not for:** sitewide defects (`site-health`, `ai-readiness`), a rewrite (`content-write`), or a brief for a new page (`content-brief`).
+
 ## Calls (free)
 
 - Keenable `fetch_page_content` with the URL and `max_age_hours: 0` to read the live page.
@@ -52,10 +54,18 @@ Score each item as pass, weak or fail, and give the evidence from the page.
 
 ## Answer
 
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
+
 - **Verdict** in one line, and the three edits that matter most.
 - **All edits**, ranked by impact: what to change, where, and the new text written out where
   that's practical. Each edit is tied to a failed check.
 - **Compared to the winners:** what they have that this page lacks.
+
+## Stop if
+
+- The page is `noindex`, blocked or redirected. Confirm that this is unintended before suggesting edits.
+- The page needs login or shows a bot wall. Ask for its text.
 
 ## Run record
 

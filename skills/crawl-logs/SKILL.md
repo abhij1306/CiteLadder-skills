@@ -8,6 +8,8 @@ description: Analyze server, CDN or hosting logs to see which search and AI craw
 Read the project brief first (see `setup`). If there isn't one, ask for the domain, market and
 competitors, or offer to run `setup`.
 
+**Not for:** what robots.txt allows (`ai-readiness`), or human visits from AI assistants (`ai-traffic`).
+
 ## Get the logs
 
 Ask the user for one of these:
@@ -68,10 +70,18 @@ ranges).
 
 ## Answer
 
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
+
 - A table of verified hits by bot (now vs before), each with its top pages and error rate.
 - Blocks and errors to fix, with evidence: the status code, the path pattern and the count.
 - Key pages AI bots haven't fetched, and why that may be: blocked, orphaned or slow.
 - Pass the per-page counts to `page-explorer`.
+
+## Stop if
+
+- The logs hold personal data (user IPs, emails in URLs). Work with aggregates only, and quote none of it.
+- Bot IP ranges can't be checked. Label every bot "claimed", not verified.
 
 ## Run record
 

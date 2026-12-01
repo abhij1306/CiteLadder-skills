@@ -12,6 +12,8 @@ This uses the user's own Search Console connection. Detect it by its tools, not 
 server that does the job works. If none is connected, accept an export file instead (CSV or
 XLSX), which Claude can read with its code tool.
 
+**Not for:** visits from AI assistants (`ai-traffic`), or answers in ChatGPT and other assistants (`ai-visibility`).
+
 ## Connect Search Console
 
 Google publishes no Search Console MCP server (as of December 2026). Users connect one of
@@ -43,8 +45,32 @@ ago.
 | Query × page | query, page | For cannibalization and striking distance. |
 | Markets | country, device | Only if the brief lists several markets. |
 
-Search Console counts AI Overview and AI Mode impressions inside Web search, with no
-separate breakdown. Don't present any number as AI Overview traffic.
+## Generative AI report
+
+Search Console's generative AI report (Performance → Generative AI, on every site since 31
+August 2026) counts how often the site's links appeared in AI Overviews and AI Mode. Read it
+through the connector if it exposes the report; otherwise ask for its export.
+
+- **Impressions only,** by page, country, device and date, for Web search (text or
+  multimodal). It has no clicks, CTR, position or queries, and AI Overviews and AI Mode are
+  combined. Clicks from both stay inside the normal Web numbers and can't be separated.
+- **History starts with the report,** so there is no year-on-year comparison yet.
+- **Exports turn "~" and "-" into 0.** Treat those as "too small to show", not zero. The
+  chart counts several links in one answer as one impression, so page rows don't add up to
+  the chart total. The 1,000-row table limit applies. No report usually means too few AI
+  impressions.
+
+Join it to the Web pages report for the same window:
+
+- **AI share** = AI impressions ÷ Web impressions per page. It is rough because the two
+  reports count differently, so label it inferred.
+- **Clicks lost to AI features (inferred):** clicks down 20% or more, impressions flat or up,
+  position steady within about one place, and a high AI share. Compare against pages with few
+  AI impressions: if they fell as much, AI features aren't the cause. If position fell too,
+  it is a ranking loss first.
+- **Shown but not winning:** pages with many AI impressions and few clicks or conversions.
+  Check what the AI answer cites with `content-brief` standard depth, and make the page
+  quotable with `page-optimize`.
 
 ## Findings
 
@@ -64,12 +90,20 @@ separate breakdown. Don't present any number as AI Overview traffic.
 
 ## Answer
 
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
+
 - A headline table of clicks, impressions, CTR and average position, now vs before, split
   into branded and unbranded.
 - The top 10 actions across the findings, each with the query or page, the numbers and the
   fix.
 - Limits: the anonymized-query share (clicks not explained by visible queries), the sampling
   and the date window.
+
+## Stop if
+
+- The property doesn't match the domain (another property, or a subdomain property).
+- Clicks fell to near zero sitewide. Check `noindex`, robots.txt and manual actions with `site-health` first.
 
 ## Run record
 
@@ -84,4 +118,5 @@ Window: <start>-<end> vs <start>-<end> · Source: <GSC connector|export>
 Clicks <n> (<±%>) · Impr <n> (<±%>) · CTR <n>% · Pos <n> · Branded click share <n>%
 Striking distance: <query> pos <n> impr <n>; ...
 Decaying pages: <url> <±%>; ...
+AI feature impressions: <n> · Top pages: <url> <n> (AI share <n>%); ...
 ```

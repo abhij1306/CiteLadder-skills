@@ -4,10 +4,11 @@
 
 [![CI](https://github.com/abhij1306/CiteLadder-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/abhij1306/CiteLadder-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-14532d)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.2.0-14532d)
-![Skills](https://img.shields.io/badge/skills-16-14532d)
+![Version](https://img.shields.io/badge/version-0.3.0-14532d)
+![Skills](https://img.shields.io/badge/skills-24-14532d)
 ![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-d97757)
 ![Codex and ChatGPT plugin](https://img.shields.io/badge/Codex_%26_ChatGPT-plugin-10a37f)
+![Gemini CLI and Cursor](https://img.shields.io/badge/Gemini_CLI_%26_Cursor-extension-4285f4)
 ![MCP](https://img.shields.io/badge/MCP-Keenable_%C2%B7_DataForSEO_%C2%B7_Firecrawl-555)
 
 **Free, open-source, end-to-end SEO and AEO for your AI assistant.**
@@ -16,17 +17,21 @@
 
 Find out what ChatGPT, Gemini, Perplexity, Claude and Google AI tell your buyers, and whether
 it's true. Connect your Search Console, GA4 and server logs to see the clicks, AI referrals
-and AI crawler visits behind it, page by page. Then get a plan and a client-ready report.
+and AI crawler visits behind it, page by page. Then get a plan, the pages to write, and a
+client-ready report.
 These are the methods behind [CiteLadder](https://citeladder.com), packaged as skills. You don't
 run a server, install scripts or set up a database. You also decide what gets spent.
 
 **Topics:** SEO · AEO · GEO · AI search visibility · technical SEO · log file analysis ·
-Search Console · GA4 · content strategy · competitor research · voice of customer · reporting
+Search Console · GA4 · query fan-out · AI readiness · content strategy · competitor research ·
+voice of customer · reporting
 
 ## Contents
 
 - [Skills](#skills)
+- [Where to start](#where-to-start)
 - [How it fits together](#how-it-fits-together)
+- [How the skills answer](#how-the-skills-answer)
 - [You control the cost](#you-control-the-cost)
 - [Install](#install)
 - [Connect your data](#connect-your-data)
@@ -35,50 +40,127 @@ Search Console · GA4 · content strategy · competitor research · voice of cus
 
 ## Skills
 
+### Get started
+
+Set up the project once. Every other skill reads its brief.
+
 | Skill&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Paid calls |
 |---|---|---|
-| **Start** | | |
-| `setup` | Checks connections and writes the project brief: brand, competitors, market, buyer prompts, data sources, budget | none |
-| **AI search (AEO / GEO)** | | |
-| `ai-visibility` | Asks ChatGPT, Gemini, Perplexity, Claude and Google AI your buyer prompts: who is mentioned, recommended and cited, and whether claims about you are accurate | DataForSEO |
-| `backlink-gap` | Lists sites that cite or link to competitors but not you, with the sources AI answers rely on first | optional DataForSEO |
-| **Market and audience** | | |
+| `setup` | Checks connections and writes the project brief: brand, competitors, market, buyer prompts, data sources, budget, and a route to follow | none |
+| `prompt-builder` | Builds the buyer prompts to track: topics and needs, a core, brand and comparison mix across buying stages, screened for advice questions and duplicates | none |
+
+### See what AI says about you
+
+What ChatGPT, Gemini, Perplexity, Claude and Google AI answer, and whether it is right.
+
+| Skill&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Paid calls |
+|---|---|---|
+| `ai-visibility` | Asks the assistants your buyer prompts: who is mentioned, recommended and cited, and which sources they rely on | DataForSEO |
+| `brand-facts` | Checks the claims answers make against your confirmed fact sheet, scores accuracy, and reads praise and criticism against competitors | optional DataForSEO |
+| `query-fan-out` | Finds the searches assistants run behind each prompt, and whether your site answers each one | optional DataForSEO |
+| `ai-shelf` | For stores: which of your products answers recommend, rank first and price correctly, and which competitor products win | DataForSEO |
+
+### Know your market
+
+Competitors, buyers and demand, mostly from free web research.
+
+| Skill&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Paid calls |
+|---|---|---|
 | `competitor-research` | Covers each competitor's positioning, pricing, proof and recent moves, with optional keyword overlap | optional DataForSEO |
 | `voice-of-customer` | Collects buyers' pains, objections, switching triggers and exact words from Reddit, reviews and forums | none |
-| `keyword-research` | Builds topic clusters with search and AI demand, difficulty, intent and AI Overview presence | DataForSEO |
-| **Your own data** | | |
-| `search-performance` | Reads Search Console (and Bing) for striking-distance queries, low CTR, decay, cannibalization, branded vs unbranded | none |
+| `keyword-research` | Builds topic clusters by buyer job, with search and AI demand, difficulty, intent and AI Overview presence | DataForSEO |
+| `backlink-gap` | Lists sites that cite or link to competitors but not you, with the sources AI answers rely on first | optional DataForSEO |
+
+### Read your own data
+
+Your Search Console, GA4 and logs, joined page by page.
+
+| Skill&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Paid calls |
+|---|---|---|
+| `search-performance` | Reads Search Console (and Bing) for striking-distance queries, low CTR, decay, branded vs unbranded, and the generative AI report | none |
 | `ai-traffic` | Reads GA4 for visits from ChatGPT, Perplexity, Claude, Gemini and Copilot, with landing pages and conversions | none |
 | `crawl-logs` | Shows which search and AI crawlers fetch your pages, checked against their published IP ranges, with errors and gaps | none |
 | `page-explorer` | Joins every signal per page and sorts pages into segments such as *crawled, not cited* and *earning but broken* | none |
-| **Pages and site** | | |
-| `content-brief` | Shows what wins a question in Google and AI answers, and briefs the page that should win it | optional DataForSEO |
+
+### Make the site readable
+
+Can search engines and AI assistants reach, read and quote your pages?
+
+| Skill&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Paid calls |
+|---|---|---|
+| `site-health` | Finds the defects that block crawling and indexing: status codes, canonicals, sitemaps, rendering | optional Firecrawl or DataForSEO |
+| `ai-readiness` | Checks AI crawler access by purpose, content in the server HTML, answer-first structure, trust signals and structured data | none |
 | `page-optimize` | Checks one page for answer-first structure, citable facts, proof, schema and crawler access, and gives ranked edits | none |
-| `site-health` | Finds the defects that block crawling, indexing or AI crawlers | optional Firecrawl or DataForSEO |
-| **Plan and report** | | |
-| `change-review` | Compares runs, checks whether a fix worked, and separates real changes from noise | none, unless you re-measure |
-| `action-plan` | Turns the findings into five to eight prioritized actions, each with owner, effort and a check | none |
+
+### Create pages
+
+From the question a page should win to the finished copy.
+
+| Skill&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Paid calls |
+|---|---|---|
+| `content-brief` | Shows what wins a question in Google and AI answers, and briefs the page that should win it | optional DataForSEO |
+| `content-write` | Writes or refreshes the complete page from the brief and your real facts, and lists missing facts instead of inventing them | none |
+| `comparison-page` | Writes honest "X vs Y", "alternatives" and "best X for Y" pages with sourced, dated facts and a verdict per option | none |
+| `programmatic-pages` | Decides whether a family of templated pages is worth building, and plans a small pilot with a data contract | none |
+
+### Plan and report
+
+Turn findings into work, a report, and a check that it worked.
+
+| Skill&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Paid calls |
+|---|---|---|
+| `action-plan` | Turns the findings into now, next and later actions, each with owner, effort, a check and the skill that does it | none |
 | `seo-aeo-report` | Builds the CiteLadder report: one self-contained, printable HTML report with a fixed 13-section structure and optional white-label branding | none |
+| `change-review` | Compares runs, checks whether a fix worked, and separates real changes from noise | none, unless you re-measure |
 
 Ask in plain words, such as "Which of our pages do AI crawlers visit but never cite?" or
 "Create our November SEO and AEO report", or name a skill.
 
+## Where to start
+
+Run `setup` first. It reads your site and recommends one of these routes:
+
+| Situation | Route |
+|---|---|
+| Prospect audit, no account access | `ai-visibility` → `competitor-research` → `ai-readiness` → `action-plan` → `seo-aeo-report` |
+| "Does ChatGPT recommend us?" | `ai-visibility` → `brand-facts` → `query-fan-out` → `backlink-gap` |
+| Traffic dropped | `search-performance` → `site-health` → `ai-traffic` → `change-review` |
+| AI crawlers or agents can't read us | `ai-readiness` → `crawl-logs` → `site-health` |
+| Online store | `ai-shelf` → `ai-readiness` → `comparison-page` |
+| What to write next | `keyword-research` → `query-fan-out` → `content-brief` → `content-write` |
+| Monthly client work | measure → `page-explorer` → `action-plan` → `seo-aeo-report` → `change-review` next month |
+
 ## How it fits together
 
 ```text
-setup ─► outside-in:  ai-visibility · competitor-research · voice-of-customer · keyword-research · backlink-gap
+setup ─► prompt-builder
+      ─► outside-in:  ai-visibility · brand-facts · query-fan-out · ai-shelf
+                      competitor-research · voice-of-customer · keyword-research · backlink-gap
       ─► your data:   search-performance (GSC) · ai-traffic (GA4) · crawl-logs (logs)
-      ─► pages:       site-health · page-optimize · content-brief
+      ─► site:        site-health · ai-readiness · page-optimize
                          │
                          ▼
                page-explorer  (every signal, per page)
                          │
                          ▼
-     action-plan ─► seo-aeo-report ─► change-review (next month)
+     action-plan ─► content-brief ─► content-write · comparison-page · programmatic-pages
+                ─► seo-aeo-report ─► change-review (next month)
 ```
 
 With no account data, the outside-in skills still give you a full prospect audit. Each
 source you connect adds a section to the report.
+
+## How the skills answer
+
+- **They say what they're not for.** Each skill names the skill to use instead, and when to
+  stop and ask (a 401, a sitewide `noindex`, a budget overrun).
+- **Every finding shows its evidence:** *measured* (from a tool or export), *seen* (read on
+  the page) or *inferred*. Fixes are ranked *blocker*, *material*, *improvement* or
+  *verify*.
+- **No invented numbers.** A failed call is "not measured", and a missing source is "not
+  connected", never zero.
+- **Each run ends with a Run record,** so `change-review` and `seo-aeo-report` can build on
+  it.
 
 ## You control the cost
 
@@ -98,6 +180,8 @@ source you connect adds a section to the report.
 |---|---|
 | Claude Code | `/plugin marketplace add abhij1306/CiteLadder-skills`, then `/plugin install citeladder-skills@citeladder-skills` |
 | Codex and ChatGPT desktop | `codex plugin marketplace add abhij1306/CiteLadder-skills`, then install **CiteLadder Skills** from the Plugins directory |
+| Gemini CLI | `gemini extensions install https://github.com/abhij1306/CiteLadder-skills`, then `/mcp auth dataforseo` and `/mcp auth firecrawl` to sign in |
+| Cursor | Add this repo as a plugin (Cursor reads `.cursor-plugin/plugin.json`), or copy the folders in `skills/` into `.cursor/skills` |
 | Claude.ai and other agents | Upload or copy the folders in `skills/` as skills, and add the connectors below |
 
 ## Connect your data

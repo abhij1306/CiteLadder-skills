@@ -12,6 +12,8 @@ This uses the user's own Google Analytics 4 connection. Detect it by its tools, 
 server that does the job works. If none is connected, accept an export file instead (CSV or
 XLSX), which Claude can read with its code tool.
 
+**Not for:** search clicks and impressions (`search-performance`), or bot visits (`crawl-logs`).
+
 ## Connect GA4
 
 Google's official server is read-only and runs locally, with Google Application Default
@@ -57,11 +59,19 @@ chatgpt\.com|chat\.openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|cop
 
 ## Answer
 
+Label each finding **measured** (from a tool or export), **seen** (read on the page) or
+**inferred**, and rank each fix **blocker**, **material**, **improvement** or **verify**.
+
 - AI sessions by assistant (now vs before), their share of all sessions, engagement rate and
   key events, with organic search next to them.
 - The top AI landing pages and what they have in common.
 - Two or three actions. Examples: strengthen the pages AI sends visitors to, add a clear next
   step to those pages, and add the prompts that likely lead there to the project.
+
+## Stop if
+
+- GA4 shows no AI referral sessions at all. Report "none seen", check the referrer setup, and don't infer AI traffic from Direct.
+- The GA4 property doesn't match the domain in the brief.
 
 ## Run record
 

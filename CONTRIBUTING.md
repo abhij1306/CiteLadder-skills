@@ -16,6 +16,11 @@ to make, what good looks like, and how to keep costs down. Improving a skill tak
 - **Specific over generic.** Name the endpoint, the request body, the fields to read and the
   rule that decides each finding. Leave out advice the model already knows.
 - **One skill, one job,** under about 6,000 tokens. Split a skill that grows past that.
+- **Route and stop.** Every skill has a **Not for:** line naming the skills to use instead,
+  and a `## Stop if` section for the cases where it should ask rather than carry on. CI
+  checks both.
+- **Label the evidence.** Findings say whether they were *measured*, *seen* or *inferred*,
+  and fixes are ranked *blocker*, *material*, *improvement* or *verify*.
 
 ## Layout
 
@@ -23,6 +28,8 @@ The repo root is the plugin, so Open Plugins scanners and every marketplace find
 
 ```text
 plugin.json, .claude-plugin/plugin.json     manifests (keep versions equal)
+gemini-extension.json                       Gemini CLI extension (same version)
+.cursor-plugin/plugin.json                  Cursor plugin (same version)
 .claude-plugin/marketplace.json             Claude Code marketplace (source ./)
 .agents/plugins/marketplace.json            Codex marketplace (path ./)
 mcp.json                                    bundled MCP servers
@@ -36,7 +43,8 @@ scripts/check-skills.mjs                    CI checks (repo tooling, no scripts 
 1. Create `skills/<name>/SKILL.md`. Its frontmatter has `name` (the
    folder name) and a `description` of 80 to 1,024 characters that says what the skill does
    and when to use it.
-2. Add a row for the skill to the README skills table.
+2. Add a row for the skill to the matching README skills section, and to the routes in
+   `setup` if it starts or changes one.
 3. Run the checks:
 
    ```text
@@ -51,7 +59,7 @@ scripts/check-skills.mjs                    CI checks (repo tooling, no scripts 
 - One change per PR, with a plain-sentence title.
 - Say what you ran, on which site, and what it cost. Don't include personal data from logs,
   analytics or reviews.
-- Bump the version in both manifests when you change what a skill does.
+- Bump the version in every manifest when you change what a skill does.
 
 ## Reporting a problem
 

@@ -8,6 +8,8 @@ description: Brief the page that should win a buyer question in Google and AI an
 The input is one target: a keyword, a buyer prompt or a page to refresh. Read the project brief first (see `setup`). If there isn't one, ask for the domain, market and
 competitors, or offer to run `setup`.
 
+**Not for:** writing the page (`content-write`, `comparison-page`), reviewing a live page (`page-optimize`), or choosing topics (`keyword-research`).
+
 ## Depth
 
 | Depth | Research | Paid calls |
@@ -38,7 +40,8 @@ competitors, or offer to run `setup`.
    it gives, its freshness, and any schema it uses. Find what every winner covers (the table
    stakes) and what none of them covers well (the gap to own).
 3. Add the buyer's view. Use questions from People Also Ask and from Reddit or forums
-   (`voice-of-customer` runs a fuller version of this).
+   (`voice-of-customer` runs a fuller version of this). Add the searches AI assistants run
+   for the question when `query-fan-out` has them.
 4. Write the brief.
 
 ## The brief
@@ -66,6 +69,13 @@ competitors, or offer to run `setup`.
 - Don't copy competitors' text, and don't pad for word count. Match the depth of the winners
   and beat them on specifics.
 - Every fact in the brief carries a source. Mark the facts the brand must supply itself.
+- Hand the brief to `content-write`, or to `comparison-page` when the question compares named
+  options.
+
+## Stop if
+
+- An existing brand page already targets the question. Brief a refresh, not a duplicate.
+- Every winner is a different page type (tools, category pages, videos). Say the brief needs that type.
 
 ## Spend
 
