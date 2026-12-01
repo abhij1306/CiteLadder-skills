@@ -8,20 +8,23 @@ description: Turn CiteLadder findings into a short, prioritized plan - the few a
 ## Inputs
 
 Use the run records in the project: `ai-visibility`, `competitor-research`,
-`voice-of-customer`, `keyword-research`, `site-health`, `page-optimize` and
-`backlink-gap`. If key evidence is missing, name the skill that would supply it and its
+`voice-of-customer`, `keyword-research`, `site-health`, `page-optimize`,
+`backlink-gap`, `search-performance`, `ai-traffic`, `crawl-logs` and `page-explorer`.
+`page-explorer` segments are the best page-level input when they exist. If key evidence is missing, name the skill that would supply it and its
 cost, and plan with what's there.
 
 ## Prioritize
 
 1. **Unblock first.** Fix anything that stops crawling, indexing or AI crawler access
-   (`site-health` blocking defects). Nothing else counts until these are fixed.
+   (`site-health` blocking defects, and `crawl-logs` errors or blocks served to bots). Then
+   fix pages that earn traffic or citations but are broken (`page-explorer`). Nothing else counts until these are fixed.
 2. **Then losses with a clear cause:**
    - prompts where a competitor wins on sources the brand can reach (get listed, earn the
      mention)
    - prompts with no good brand page (write or refresh one with `content-brief`)
    - facts the AI models get wrong (fix the source, publish the correct fact clearly)
-3. **Then demand:** keyword clusters with high demand, good fit and winnable difficulty.
+3. **Then demand:** striking-distance and low-CTR queries (`search-performance`), and
+   keyword clusters with high demand, good fit and winnable difficulty.
 
 Score each action by impact (how many prompts, models or keyword volume it touches), by
 confidence (strength of evidence) and by effort (hours, and who does it). Keep five to

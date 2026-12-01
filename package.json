@@ -1,0 +1,9 @@
+{
+  "name": "citeladder-skills-repo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-skills.mjs",
+    "validate": "claude plugin validate plugins/citeladder-skills && claude plugin validate ."
+  }
+}

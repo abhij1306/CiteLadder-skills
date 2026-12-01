@@ -1,6 +1,6 @@
 {
   "name": "citeladder-skills",
-  "description": "Free CiteLadder skills for AI search visibility and SEO",
+  "description": "Free CiteLadder skills for end-to-end SEO and AEO",
   "owner": {
     "name": "CiteLadder",
     "url": "https://citeladder.com"
@@ -9,7 +9,7 @@
     {
       "name": "citeladder-skills",
       "source": "./plugins/citeladder-skills",
-      "description": "CiteLadder's methods for AI search visibility (GEO/AEO) and SEO, packaged as agent skills. They measure AI visibility, research competitors and the voice of the customer, build keyword plans, write content briefs, check pages and site health, find backlink gaps, and review changes over time. They run on Keenable (free) plus your own DataForSEO and Firecrawl accounts, and show the cost and ask before any paid call."
+      "description": "An end-to-end SEO and AEO plugin built on CiteLadder's methods. It measures AI visibility and answer accuracy, researches competitors and the voice of the customer, reads Search Console, GA4 and crawl logs, joins every signal per page, plans keywords and content, checks pages and site health, and produces a client-ready CiteLadder report. It runs on Keenable (free) plus your own data accounts, and shows the cost and asks before any paid call."
     }
   ]
 }

@@ -31,6 +31,11 @@ There is no database. Use one of these:
    Name any server that is missing or not signed in, link the plugin README, and carry on
    with what works. Keenable alone covers `competitor-research`, `voice-of-customer` and
    `page-optimize`.
+   - **The user's own data (optional):** look for a Search Console tool (for
+     `search-performance`), the GA4 `run_report` tool (for `ai-traffic`), Bing Webmaster
+     tools or a Cloudflare MCP. Ask whether server or CDN logs are available (for
+     `crawl-logs`). Exports are fine when there's no connector. Record the GSC property and
+     the GA4 property ID.
 2. **Read the site** with Keenable `fetch_page_content`: the home page, about page, pricing
    page and two or three main product pages, in one call. Note what the company sells, to
    whom, and the words it uses for itself.
@@ -48,10 +53,12 @@ There is no database. Use one of these:
 
    At least three quarters must be unbranded, and each topic needs one or more unbranded
    prompts. Let the user edit the list.
-5. **Set the budget.** Ask for a spend cap per run in USD; suggest $2 for a first look. Set
+5. **Report branding (optional).** Record the name, logo URL and color to use on
+   `seo-aeo-report`.
+6. **Set the budget.** Ask for a spend cap per run in USD; suggest $2 for a first look. Set
    the default depth to quick. Mention that DataForSEO lets users set daily spending limits
    in its dashboard.
-6. **Write the brief** in the format below.
+7. **Write the brief** in the format below.
 
 ## Project brief format
 
@@ -63,6 +70,8 @@ Market: <country>, <language code>
 Competitors: <Name> (<domain>); ...
 AI models: chat_gpt, gemini, perplexity, claude   (drop any the user doesn't care about)
 Budget per run: $<n> · Default depth: quick
+Own data: GSC <property|export|none> · GA4 <property id|export|none> · Logs <type|none> · Bing <yes|no>
+Report: <owner name> · <logo URL> · <color>
 Prompts:
 P1 | <prompt> | <topic> | <type>
 ...
@@ -77,5 +86,6 @@ Notes: <standing decisions, e.g. "ignore the jobs subdomain">
 
 ## Answer
 
-Give the brief, the connections that work, and a suggested first run. Usually that is
+Give the brief, the connections that work (and the optional ones that would add the most),
+and a suggested first run. Usually that is
 `ai-visibility` at quick depth, or `competitor-research` if DataForSEO isn't connected.

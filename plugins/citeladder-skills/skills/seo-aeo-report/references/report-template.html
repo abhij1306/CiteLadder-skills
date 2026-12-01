@@ -1,0 +1,136 @@
+<!doctype html>
+<!--
+  CiteLadder SEO and AEO report template.
+  Fill the {{placeholders}} from run records, then delete these comments.
+  Keep section ids, titles and order. Remove a section that has no data and list it under
+  "Not included" in Methodology. No external scripts or fonts; only the optional logo URL.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Brand}} · SEO and AEO report · {{Period}}</title>
+<style>
+  :root { --brand: {{#14532d}}; --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --bg: #f9fafb;
+          --good: #15803d; --bad: #b91c1c; --warn: #b45309; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
+  header.cover { border-bottom: 4px solid var(--brand); padding-bottom: 20px; margin-bottom: 28px; }
+  header.cover img { max-height: 40px; }
+  h1 { font-size: 28px; margin: 12px 0 4px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h2 .n { color: var(--brand); margin-right: 8px; }
+  .meta, caption, .note { color: var(--muted); font-size: 13px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--bg); }
+  .kpi .v { font-size: 24px; font-weight: 650; }
+  .kpi .l { color: var(--muted); font-size: 13px; }
+  .up { color: var(--good); } .down { color: var(--bad); } .na { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 14px; }
+  caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; min-width: 120px; }
+  .bar > span { display: block; height: 100%; background: var(--brand); border-radius: 4px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: var(--bg); border: 1px solid var(--line); }
+  .tag.first { border-color: var(--good); color: var(--good); } .tag.absent { border-color: var(--bad); color: var(--bad); }
+  ul.tight { margin: 6px 0; padding-left: 20px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  @media print { main { padding: 0; } h2 { break-after: avoid; } table, .kpi { break-inside: avoid; } a { color: inherit; } }
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+  <!-- optional --><img src="{{logo URL}}" alt="{{Owner}}">
+  <h1>{{Brand}}: SEO and AEO report</h1>
+  <div class="meta">{{domain}} · {{Period}} · {{Market}} · Prepared by {{Owner}} on {{date}}</div>
+</header>
+
+<section id="summary">
+  <h2><span class="n">1</span>Summary</h2>
+  <div class="kpis">
+    <!-- Six tiles in this order. Delta: <span class="up">▲ 4 pts</span>, <span class="down">▼ 12%</span>, <span class="na">new</span>, or value "not connected". -->
+    <div class="kpi"><div class="l">AI mention rate</div><div class="v">{{n}}%</div><div>{{delta}}</div></div>
+    <div class="kpi"><div class="l">AI citation rate</div><div class="v">{{n}}%</div><div>{{delta}}</div></div>
+    <div class="kpi"><div class="l">Organic clicks</div><div class="v">{{n}}</div><div>{{delta}}</div></div>
+    <div class="kpi"><div class="l">AI referral sessions</div><div class="v">{{n}}</div><div>{{delta}}</div></div>
+    <div class="kpi"><div class="l">Verified AI crawler hits</div><div class="v">{{n}}</div><div>{{delta}}</div></div>
+    <div class="kpi"><div class="l">Blocking defects</div><div class="v">{{n}}</div><div>{{delta}}</div></div>
+  </div>
+  <p><strong>Wins:</strong> {{three wins, each with its number}}</p>
+  <p><strong>Risks:</strong> {{three risks, each with its number}}</p>
+  <p><strong>Top actions:</strong> {{top three from section 12}}</p>
+</section>
+
+<section id="ai-visibility">
+  <h2><span class="n">2</span>AI visibility</h2>
+  <table>
+    <thead><tr><th>Model</th><th class="num">Mention rate</th><th>Share</th><th class="num">Citation rate</th><th class="num">Named first</th></tr></thead>
+    <tbody><tr><td>{{model}}</td><td class="num">{{n}}%</td><td><div class="bar"><span style="width:{{n}}%"></span></div></td><td class="num">{{n}}%</td><td class="num">{{n}}%</td></tr></tbody>
+    <caption>Unbranded prompts, {{measured}}/{{total}} answers measured, {{date}}. Source: DataForSEO AI Optimization.</caption>
+  </table>
+  <table>
+    <thead><tr><th>Prompt</th><th>{{model}}</th><th>{{model}}</th><th>Who wins</th></tr></thead>
+    <tbody><tr><td>{{prompt}}</td><td><span class="tag first">Named first</span></td><td><span class="tag absent">Absent</span></td><td>{{competitor}}</td></tr></tbody>
+  </table>
+</section>
+
+<section id="answer-accuracy"><h2><span class="n">3</span>Answer accuracy</h2>
+  <table><thead><tr><th>Claim in AI answers</th><th>Model</th><th>Verdict</th><th>Correct fact and source</th></tr></thead><tbody><tr><td>{{claim}}</td><td>{{model}}</td><td>{{wrong|outdated}}</td><td>{{fact}} (<a href="{{url}}">source</a>)</td></tr></tbody></table>
+</section>
+
+<section id="citation-sources"><h2><span class="n">4</span>Citation sources</h2>
+  <table><thead><tr><th>Domain</th><th class="num">Citations</th><th>Share</th><th>Brand present?</th></tr></thead><tbody><tr><td>{{domain}}</td><td class="num">{{n}}</td><td><div class="bar"><span style="width:{{n}}%"></span></div></td><td>{{yes|no: outreach}}</td></tr></tbody></table>
+</section>
+
+<section id="competitors"><h2><span class="n">5</span>Competitors</h2>
+  <table><thead><tr><th>Brand</th><th class="num">AI share of voice</th><th>Positioning</th><th>Recent move</th></tr></thead><tbody><tr><td>{{name}}</td><td class="num">{{n}}%</td><td>{{text}}</td><td>{{text}}</td></tr></tbody></table>
+</section>
+
+<section id="search-performance"><h2><span class="n">6</span>Search performance</h2>
+  <table><thead><tr><th>Metric</th><th class="num">Now</th><th class="num">Before</th><th class="num">Change</th></tr></thead><tbody><tr><td>Clicks</td><td class="num">{{n}}</td><td class="num">{{n}}</td><td class="num">{{delta}}</td></tr></tbody><caption>Google Search Console, {{window}} vs {{window}}.</caption></table>
+</section>
+
+<section id="traffic"><h2><span class="n">7</span>Traffic and AI referrals</h2>
+  <table><thead><tr><th>Assistant</th><th class="num">Sessions</th><th class="num">Change</th><th class="num">Key events</th></tr></thead><tbody><tr><td>{{source}}</td><td class="num">{{n}}</td><td class="num">{{delta}}</td><td class="num">{{n}}</td></tr></tbody><caption>GA4, {{window}}. AI visits without a referrer appear as Direct, so these counts are a floor.</caption></table>
+</section>
+
+<section id="ai-crawlers"><h2><span class="n">8</span>AI crawler activity</h2>
+  <table><thead><tr><th>Bot</th><th class="num">Verified hits</th><th class="num">Change</th><th class="num">Error rate</th><th>Top pages</th></tr></thead><tbody><tr><td>{{bot}}</td><td class="num">{{n}}</td><td class="num">{{delta}}</td><td class="num">{{n}}%</td><td>{{paths}}</td></tr></tbody></table>
+</section>
+
+<section id="technical-health"><h2><span class="n">9</span>Technical health</h2>
+  <table><thead><tr><th>Severity</th><th>Defect</th><th>Template</th><th class="num">Pages</th><th>Fix</th></tr></thead><tbody><tr><td>{{Blocking|Hurting}}</td><td>{{defect}}</td><td>{{template}}</td><td class="num">{{n}}</td><td>{{fix}}</td></tr></tbody></table>
+</section>
+
+<section id="pages"><h2><span class="n">10</span>Pages</h2>
+  <table><thead><tr><th>Segment</th><th class="num">Pages</th><th>Examples</th><th>Action</th></tr></thead><tbody><tr><td>{{segment}}</td><td class="num">{{n}}</td><td>{{paths}}</td><td>{{action}}</td></tr></tbody></table>
+</section>
+
+<section id="opportunities"><h2><span class="n">11</span>Opportunities</h2>
+  <table><thead><tr><th>Topic cluster</th><th class="num">Search vol.</th><th class="num">AI vol.</th><th class="num">Difficulty</th><th>Page to build</th></tr></thead><tbody><tr><td>{{cluster}}</td><td class="num">{{n}}</td><td class="num">{{n}}</td><td class="num">{{n}}</td><td>{{page}}</td></tr></tbody></table>
+  <p class="note">Buyer language: {{phrases from voice-of-customer}}</p>
+</section>
+
+<section id="next-actions"><h2><span class="n">12</span>Next actions</h2>
+  <table><thead><tr><th>#</th><th>Action</th><th>Why</th><th>Owner</th><th>Effort</th><th>Check</th></tr></thead><tbody><tr><td>1</td><td>{{what}}</td><td>{{evidence}}</td><td>{{owner}}</td><td>{{S|M|L}}</td><td>{{metric by date}}</td></tr></tbody></table>
+</section>
+
+<section id="methodology"><h2><span class="n">13</span>Methodology</h2>
+  <ul class="tight">
+    <li>Sources and windows: {{source: window}}</li>
+    <li>AI answers: {{models}}, {{n}} prompts, {{measured}}/{{total}} measured. AI answers vary between runs, so this is one sample.</li>
+    <li>Not measured: {{items}}</li>
+    <li>Not included: {{section: reason}}</li>
+    <li>Data spend: {{calls, estimated cost}}</li>
+  </ul>
+</section>
+
+<footer>Data: DataForSEO, Google Search Console, Google Analytics, Keenable, server logs, as listed above. Method: CiteLadder Skills (github.com/abhij1306/CiteLadder-skills).</footer>
+</main>
+</body>
+</html>

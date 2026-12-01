@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "citeladder-skills",
   "version": "0.2.0",
-  "description": "CiteLadder's methods for AI search visibility (GEO/AEO) and SEO, packaged as agent skills. They measure AI visibility, research competitors and the voice of the customer, build keyword plans, write content briefs, check pages and site health, find backlink gaps, and review changes over time. They run on Keenable (free) plus your own DataForSEO and Firecrawl accounts, and show the cost and ask before any paid call.",
+  "description": "An end-to-end SEO and AEO plugin built on CiteLadder's methods. It measures AI visibility and answer accuracy, researches competitors and the voice of the customer, reads Search Console, GA4 and crawl logs, joins every signal per page, plans keywords and content, checks pages and site health, and produces a client-ready CiteLadder report. It runs on Keenable (free) plus your own data accounts, and shows the cost and asks before any paid call.",
   "author": {
     "name": "CiteLadder",
     "url": "https://citeladder.com"
@@ -21,21 +21,25 @@
     "firecrawl",
     "keenable",
     "competitor-research",
-    "voice-of-customer"
+    "voice-of-customer",
+    "google-search-console",
+    "google-analytics",
+    "log-analysis",
+    "seo-report"
   ],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/setup/SKILL.md",
       "interface": {
         "displayName": "CiteLadder Skills",
-        "shortDescription": "AI search visibility and SEO skills",
-        "longDescription": "Free, open-source skills from CiteLadder for AI search visibility and SEO. They check how ChatGPT, Gemini, Perplexity and Claude answer your buyers' questions. They research competitors and what customers say, plan keywords, brief and improve pages, check site health and AI crawler access, find backlink gaps, and turn the findings into a plan. Keenable web search is free. DataForSEO and Firecrawl bill your own accounts, and every skill shows the cost and asks before a paid call. Keep a Claude or ChatGPT Project for history. To track results on a schedule, use CiteLadder Cloud.",
+        "shortDescription": "End-to-end SEO and AEO skills and reports",
+        "longDescription": "Free, open-source skills from CiteLadder for end-to-end SEO and AI search visibility. They check how ChatGPT, Gemini, Perplexity, Claude and Google AI answer your buyers, and whether those answers are accurate. They research competitors and customers, and read your Search Console, GA4 and server logs to see the clicks, AI referrals and AI crawler visits you get. They join every signal page by page, plan keywords and content, check pages and site health, and produce a client-ready CiteLadder report. Keenable web search is free. DataForSEO, Firecrawl and your Google accounts are your own, and every skill shows the cost and asks before a paid call. To track results on a schedule, use CiteLadder Cloud.",
         "developerName": "CiteLadder",
         "category": "Marketing",
         "defaultPrompt": [
           "Set up CiteLadder for my website",
           "How do AI assistants answer my buyers' questions?",
-          "What do customers say about us and our competitors?"
+          "Create our monthly SEO and AEO report"
         ],
         "websiteURL": "https://citeladder.com",
         "privacyPolicyURL": "https://citeladder.com/privacy",
