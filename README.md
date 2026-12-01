@@ -35,48 +35,27 @@ Search Console · GA4 · content strategy · competitor research · voice of cus
 
 ## Skills
 
-**Start**
-
-| Skill | What it does | Paid calls |
+| Skill&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What it does | Paid calls |
 |---|---|---|
+| **Start** | | |
 | `setup` | Checks connections and writes the project brief: brand, competitors, market, buyer prompts, data sources, budget | none |
-
-**AI search (AEO / GEO)**
-
-| Skill | What it does | Paid calls |
-|---|---|---|
+| **AI search (AEO / GEO)** | | |
 | `ai-visibility` | Asks ChatGPT, Gemini, Perplexity, Claude and Google AI your buyer prompts: who is mentioned, recommended and cited, and whether claims about you are accurate | DataForSEO |
 | `backlink-gap` | Lists sites that cite or link to competitors but not you, with the sources AI answers rely on first | optional DataForSEO |
-
-**Market and audience**
-
-| Skill | What it does | Paid calls |
-|---|---|---|
+| **Market and audience** | | |
 | `competitor-research` | Covers each competitor's positioning, pricing, proof and recent moves, with optional keyword overlap | optional DataForSEO |
 | `voice-of-customer` | Collects buyers' pains, objections, switching triggers and exact words from Reddit, reviews and forums | none |
 | `keyword-research` | Builds topic clusters with search and AI demand, difficulty, intent and AI Overview presence | DataForSEO |
-
-**Your own data**
-
-| Skill | What it does | Paid calls |
-|---|---|---|
+| **Your own data** | | |
 | `search-performance` | Reads Search Console (and Bing) for striking-distance queries, low CTR, decay, cannibalization, branded vs unbranded | none |
 | `ai-traffic` | Reads GA4 for visits from ChatGPT, Perplexity, Claude, Gemini and Copilot, with landing pages and conversions | none |
 | `crawl-logs` | Shows which search and AI crawlers fetch your pages, checked against their published IP ranges, with errors and gaps | none |
 | `page-explorer` | Joins every signal per page and sorts pages into segments such as *crawled, not cited* and *earning but broken* | none |
-
-**Pages and site**
-
-| Skill | What it does | Paid calls |
-|---|---|---|
+| **Pages and site** | | |
 | `content-brief` | Shows what wins a question in Google and AI answers, and briefs the page that should win it | optional DataForSEO |
 | `page-optimize` | Checks one page for answer-first structure, citable facts, proof, schema and crawler access, and gives ranked edits | none |
 | `site-health` | Finds the defects that block crawling, indexing or AI crawlers | optional Firecrawl or DataForSEO |
-
-**Plan and report**
-
-| Skill | What it does | Paid calls |
-|---|---|---|
+| **Plan and report** | | |
 | `change-review` | Compares runs, checks whether a fix worked, and separates real changes from noise | none, unless you re-measure |
 | `action-plan` | Turns the findings into five to eight prioritized actions, each with owner, effort and a check | none |
 | `seo-aeo-report` | Builds the CiteLadder report: one self-contained, printable HTML report with a fixed 13-section structure and optional white-label branding | none |
